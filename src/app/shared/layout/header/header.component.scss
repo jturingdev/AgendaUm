@@ -1,0 +1,32 @@
+
+@media (min-width: 800px) and (max-width: 850px) {
+  .navbar:not(.top-nav-collapse) {
+    background: #1C2331 !important;
+  }
+}
+
+.navbar {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s;
+    height: 10vh;
+    margin-bottom: 5rem;
+}
+
+.navbar.scrolled {
+    background-color: rgba( 100, 100, 200);
+    height: 8vh;
+    transform: all 0.9s ease;
+    opacity: 0.9;
+}
+
+.nav-link {
+    cursor: pointer;
+    text-decoration: none; /* Remove sublinhado, se desejado */
+  }
+  
+  .nav-link:hover {
+     /* Adiciona sublinhado ao passar o mouse */
+  }
+
+  .navbar a:hover{color:white}

@@ -1,0 +1,44 @@
+    <!-- # STEPS-1 # -->
+ 
+        <ng-template  pTemplate="header" let-onClick="onClick" let-index="index">
+            <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                <span
+                    class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                    [ngClass]="{
+                        'bg-primary border-primary': index <= active,
+                        'surface-border': index > active
+                    }"
+                >
+                    <i class="pi pi-user"></i>
+                </span>
+            </button>
+        </ng-template>
+        <ng-template pTemplate="content" let-nextCallback="nextCallback">
+            <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 20rem">
+                <div class="text-center mt-3 mb-3 text-xl font-semibold">Create your account</div>
+                <div class="field p-fluid">
+                    <p-iconField>
+                        <p-inputIcon>
+                            <i class="pi pi-user"></i>
+                        </p-inputIcon>
+                        <input [(ngModel)]="name" pInputText id="input" type="text" placeholder="Name" />
+                    </p-iconField>
+                </div>
+                <div class="field p-fluid">
+                    <p-iconField>
+                        <p-inputIcon>
+                            <i class="pi pi-envelope"></i>
+                        </p-inputIcon>
+                        <input [(ngModel)]="email" pInputText id="email" type="email" placeholder="Email" />
+                    </p-iconField>
+                </div>
+                <div class="field p-fluid">
+                    <p-password [(ngModel)]="password" [toggleMask]="true" placeholder="Password" />
+                </div>
+            </div>
+            <div class="flex pt-4 justify-content-end">
+                <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+            </div>
+        </ng-template>
+  
+    <!-- # STEPS-1 # -->

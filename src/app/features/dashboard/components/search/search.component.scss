@@ -1,0 +1,19 @@
+@media screen and (max-width: 768px){
+  .search{
+    display: none
+  }
+  .search{
+    > input{
+        display: none
+    }
+    > button{
+        display: none
+    }
+  }
+}
+
+@media screen and (max-width: 768px){
+    .search > input{
+      width: 50px;
+    }
+  }

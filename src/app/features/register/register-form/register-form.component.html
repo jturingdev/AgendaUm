@@ -1,0 +1,635 @@
+<div class="container">
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+<p-stepper [(activeStep)]="active">
+<p-toast/>
+    <div class="card flex justify-content-center">
+        <p-button (onClick)="showDialog()" label="Show" />
+        <p-dialog header="Error" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }">
+            <span class="p-text-secondary block mb-5">Update your information.</span>
+            <div class="flex align-items-center gap-3 mb-3">
+                Preencha todas as informações
+            </div>
+    
+            <div class="flex justify-content-end gap-2">
+                <p-button label="Cancel" severity="secondary" (onClick)="visible = false" />
+                <p-button label="Save" (onClick)="visible = false" />
+            </div>
+        </p-dialog>
+    </div>
+
+    <!-- # STEPS-1 # -->
+    <p-stepperPanel>
+        <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+            <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                <span
+                    class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                    [ngClass]="{
+                        'bg-primary border-primary': index <= active,
+                        'surface-border': index > active
+                    }"
+                >
+                    <i class="pi pi-user"></i>
+                </span>
+            </button>
+        </ng-template>
+        <ng-template pTemplate="content" let-nextCallback="nextCallback">
+           
+                <div class="text-center mt-3 mb-3 text-xl font-semibold">Cadastre sua Unidade</div>
+
+                <div class="card p-fluid">
+                    <h5>Informações da unidade de Saúde</h5>
+                    <div class="field grid">
+                        <label htmlFor="name" class="col-12 mb-2 md:col-2 md:mb-0">Nome da Unidade</label>
+                        <div class="col-12 md:col-10">
+                            <input pInputText id="nome_unidade" pKeyFilter="alpha" formControlName="nome_unidade" [required]="true" type="text" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <h2>Selecione o tipo de unidade</h2>
+                    <p-selectButton 
+                      [required]="true"
+                      [options]="unitButtons"
+                      formControlName="selectedUnit"
+                      (onChange)="toggleSubUnit()"
+                      [style]="{'margin-bottom': '20px'}">
+                    </p-selectButton>
+                  
+                    <div *ngIf="form.get('selectedUnit')?.value">
+                      <h3>Selecione uma opção para {{ form.get('selectedUnit')?.value }}</h3>
+                      <p-selectButton
+                        [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subUnit"
+                        formControlName="selectedSubUnit"
+                        (onChange)="toggleSubSubUnit()"
+                        [style]="{'margin-bottom': '20px'}">
+                      </p-selectButton>
+                  
+                      <div *ngIf="form.get('selectedSubUnit')?.value && subUnitOptions[form.get('selectedUnit')?.value]?.subSubUnit?.[form.get('selectedSubUnit')?.value]">
+                        <!--<h4>Subopções para {{ form.get('selectedSubUnit')?.value }}</h4>-->
+                        <p-selectButton 
+                          [multiple]="true" 
+                          formControlName="selectedsubSubUnit"
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subSubUnit?.[form.get('selectedSubUnit')?.value]">
+                        </p-selectButton>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <p-selectButton [options]="complex" [required]="true" formControlName="valSelect1" optionLabel="name"></p-selectButton>
+
+                  <div class="card">
+                    <div class="p-fluid formgrid grid">
+
+                        <div class="field col:md-3">
+                        <label htmlFor="coderegister">Código de Registro da Unidade</label>
+                        <p-inputNumber inputId="codigo_cnes" [min]="0" [max]="9999" [required]="true" formControlName="codigo_cnes" />
+                        </div>
+
+                        <div class="field col:md-3">
+                        <label htmlFor="coderegister">Número CNPJ Entidade</label>
+                        <p-inputNumber inputId="codigo_cnpj_entidade" [min]="0" [max]="9999" [required]="true" formControlName="codigo_cnpj_entidade" />
+                        </div>
+
+                        <div class="field col:md-3">
+                        <label htmlFor="coderegister">Código Tipo de Unidade</label>
+                        <p-inputNumber inputId="codigo_do_tipo_unidade" [min]="0" [max]="9999" [required]="true" formControlName="codigo_do_tipo_unidade" />
+                        </div>
+
+                    </div>
+                </div>
+
+                  <div class="card">
+                    <h5>Contato e Endereço</h5>
+                    <div class="formgroup-inline">
+                        <div class="field">
+                            <label htmlFor="address">Endereço</label>
+                            <input pInputTextarea formControlName="address" [required]="true" id="address" rows="4" />
+                        </div>
+                        <div class="field">
+                            <label htmlFor="city">Cidade</label>
+                            <p-dropdown 
+                            [options]="cities"
+                            formControlName="selectedCity" 
+                            optionLabel="name"
+                           
+                            [checkmark]="true"
+                            [editable]="true"
+                            [required]="true"
+                            [filter]="true"
+                            filterBy="name" 
+                            [showClear]="true"
+                            placeholder="Selecione uma Cidade">
+                                <ng-template pTemplate="selectedItem" let-selectedOption>
+                                    <div class="flex align-items-center gap-2">
+               
+                                        <div>{{ selectedOption.name }}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                    <div class="flex align-items-center gap-2">
+                   
+                                        <div>{{ country.name }}</div>
+                                    </div>
+                                </ng-template>
+                        </p-dropdown>
+                        </div>
+                        <div class="field">
+                            <label htmlFor="state">Estado</label>
+                            <p-dropdown 
+                            [options]="states"
+                            formControlName="selectedState" 
+                            optionLabel="name"
+                            [checkmark]="true"
+                           
+                            [editable]="true"
+                            [required]="true"
+                            [filter]="true"
+                            filterBy="name" 
+                            [showClear]="true"
+                            placeholder="Selecione um Estado">
+                                <ng-template pTemplate="selectedItem" let-selectedOption>
+                                    <div class="flex align-items-center gap-2">
+               
+                                        <div>{{ selectedOption.name }}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                    <div class="flex align-items-center gap-2">
+                   
+                                        <div>{{ country.name }}</div>
+                                    </div>
+                                </ng-template>
+                            </p-dropdown>
+                        </div>
+                        <div class="field">
+                            <label htmlFor="zip">Código Postal</label>
+                            <p-inputMask id="zip" placeholder="99999-99" mask="99999-999"   [required]="true" formControlName="zip" />
+                        </div>
+
+                        <div class="field">
+                            <label htmlFor="phone" >Telefone</label>
+                            <p-inputMask [required]="true" placeholder="(99) 99999-9999" mask="(99) 99999-9999"  inputId="phone" formControlName="phone" />
+                        </div>
+                        <div class="field p-fluid">
+                            <p-iconField>
+                                <p-inputIcon>
+                                    <i class="pi pi-envelope"></i>
+                                </p-inputIcon>
+                                <input formControlName="emailbussiness" [required]="true" pInputText id="emailbussiness" type="email" placeholder="Email Institucional" />
+                            </p-iconField>
+                        </div>
+                    </div>
+                </div>
+
+
+            <div class="flex pt-4 justify-content-end">
+                <p-button type="submit" (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+            </div>
+           
+        </ng-template>
+    </p-stepperPanel>
+    <!-- # STEPS-1 # -->
+
+    <!-- # STEPS-2 # -->
+    <p-stepperPanel>
+        <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+            <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                <span
+                    class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                    [ngClass]="{
+                        'bg-primary border-primary': index <= active,
+                        'surface-border': index > active
+                    }"
+                >
+                    <i class="pi pi-star"></i>
+                </span>
+            </button>
+        </ng-template>
+        <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+            <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 60rem">
+                <div class="text-center mt-3 mb-3 text-xl font-semibold">Informações Administrativas</div>
+
+                
+
+                <h3>Qual a rotina de horários de funcionamento da sua Unidade?</h3>
+                <p-card title="Cadastro de Funcionamento da Unidade">
+
+                  
+                      <h4>Horários de Funcionamento</h4>
+                      <div formArrayName="horarios">
+                        <div *ngFor="let horario of horarios.controls; let i = index" [formGroupName]="i" class="field">
+
+                             <!-- Exibe o nome do dia da semana acima da seção -->
+      <h3 *ngIf="horario.get('diaSemana')?.value">{{ horario.get('diaSemana')?.value | titlecase }}</h3>
+
+                            
+                          <label for="diaSemana">Dia da Semana</label>
+                          <p-dropdown formControlName="diaSemana" [options]="diasSemana" placeholder="Selecione um dia"></p-dropdown>
+                          
+                          <label for="horaAbertura">Hora de Abertura</label>
+        <p-calendar 
+            formControlName="horaAbertura" 
+            [(ngModel)]="date3" 
+            [iconDisplay]="'input'" 
+            [showIcon]="true" 
+            [timeOnly]="true" 
+            inputId="templatedisplay">
+            <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+                <i class="pi pi-clock pointer-events-none" (click)="clickCallBack($event)"></i>
+            </ng-template>
+        </p-calendar>
+
+        <label for="horaFechamento">Hora de Fechamento</label>
+        <p-calendar 
+            formControlName="horaFechamento" 
+            [(ngModel)]="date4" 
+            [iconDisplay]="'input'" 
+            [showIcon]="true" 
+            [timeOnly]="true" 
+            inputId="templatedisplay">
+            <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+                <i class="pi pi-clock pointer-events-none" (click)="clickCallBack($event)"></i>
+            </ng-template>
+        </p-calendar>
+
+        <div class="field-checkbox">
+            <p-checkbox formControlName="atendimento24h" binary="true" label="Atendimento 24H" (onChange)="atendimento24hChange(i)"></p-checkbox>
+          </div>
+          
+          <div formGroupName="plantaoSection">
+            <label for="plantao">Horário de Plantão</label>
+        
+            <div class="plantao-container">
+                <!-- Horário de Início -->
+                <label for="plantaoInicio">Início do Plantão:</label>
+                <p-calendar 
+                    formControlName="plantaoInicio"  
+                    [iconDisplay]="'input'" 
+                    [showIcon]="true" 
+                    [timeOnly]="true" 
+                    inputId="plantaoInicio">
+                    <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+                        <i class="pi pi-clock pointer-events-none" (click)="clickCallBack($event)"></i>
+                    </ng-template>
+                </p-calendar>
+        
+                <!-- Horário de Término -->
+                <label for="plantaoTermino">Término do Plantão:</label>
+                <p-calendar 
+                    formControlName="plantaoTermino"  
+                    [iconDisplay]="'input'" 
+                    [showIcon]="true" 
+                    [timeOnly]="true" 
+                    inputId="plantaoTermino">
+                    <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+                        <i class="pi pi-clock pointer-events-none" (click)="clickCallBack($event)"></i>
+                    </ng-template>
+                </p-calendar>
+            </div>
+        </div>
+        
+
+            <div formArrayName="especialidades">
+                <div *ngFor="let especialidade of getEspecialidades(i).controls; let j = index" [formGroupName]="j">
+                  <label>Especialidade:</label>
+                  <p-dropdown formControlName="especialidade" [options]="especialidadesDisponiveis" placeholder="Selecione uma especialidade"></p-dropdown>
+          
+                  <label>Turno:</label>
+                  <p-dropdown formControlName="turno" [options]="turnos" placeholder="Selecione o turno"></p-dropdown>
+          
+                  <button type="button" pButton icon="pi pi-times" class="p-button-danger" (click)="removeEspecialidade(i, j)">Remover Especialidade</button>
+                </div>
+                <button type="button" pButton icon="pi pi-plus"  (click)="addEspecialidade(i)">Adicionar Especialidade</button>
+              </div>
+          
+              <button type="button" pButton icon="pi pi-times" (click)="removeHorario(i)" class="p-button-danger"></button>
+            </div>
+            <button type="button" pButton icon="pi pi-plus" (click)="addHorario()" label="Adicionar Horário"></button>
+          </div>
+
+
+                      <h4>Feriados</h4>
+                      <div formArrayName="feriados">
+                        <div *ngFor="let feriado of feriados.controls; let i = index">
+                          <p-calendar 
+                              [showIcon]="true" 
+                              formControlName="feriados" 
+                              multiple="true" 
+                              placeholder="Selecione os feriados">
+                          </p-calendar>
+                          <button type="button" pButton icon="pi pi-times" (click)="feriados.removeAt(i)" class="p-button-danger"></button>
+                        </div>
+                      </div>
+                      <button type="button" pButton icon="pi pi-plus" (click)="addFeriado()" label="Adicionar Feriado"></button>
+                  
+                  </p-card>
+                  
+                    <h3>Departamentos disponíveis na sua unidade</h3>
+                    <div class="flex flex-wrap justify-content-center gap-3">
+                      <p-selectButton 
+                        formControlName="selectedDepartments" 
+                        [options]="departments" 
+                        [multiple]="true"
+                        [style]="{'margin-bottom': '20px'}">
+                      </p-selectButton>
+                    </div>
+                  
+                    <h3>Especialidades Oferecidas</h3>
+                    <div class="flex flex-wrap justify-content-center gap-3 mt-3">
+                      <p-selectButton 
+                        formControlName="selectedSpecialties" 
+                        [options]="specialties" 
+                        [multiple]="true"
+                        [style]="{'margin-bottom': '20px'}">
+                      </p-selectButton>
+                    </div>    
+                
+            </div>
+
+            <div class="text-center mt-3 mb-3 text-xl font-semibold">Capacidade de atendimento</div>
+
+            <div class="card">
+                <h5>Capacidade de Atendimento</h5>
+                <div class="formgroup-inline">
+                    
+                    <div class="field">
+                        <label htmlFor="leitos">Leitos disponiveis</label>
+                        <p-inputNumber inputId="leitos" formControlName="leitos" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="consultorios" >Consultorios</label>
+                        <p-inputNumber inputId="consultorios" formControlName="consultorios" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="salas" >Salas de Procedimento</label>
+                        <p-inputNumber inputId="salas" formControlName="salas" />
+                    </div>
+
+                </div>
+            </div>
+        
+    
+            <div class="flex pt-4 justify-content-between">
+                <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+            </div>
+        </ng-template>
+    </p-stepperPanel>
+    <!-- # STEPS-2 # -->
+
+        <!-- # STEPS-2 # -->
+        <p-stepperPanel>
+            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                    <span
+                        class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                        [ngClass]="{
+                            'bg-primary border-primary': index <= active,
+                            'surface-border': index > active
+                        }"
+                    >
+                        <i class="pi pi-star"></i>
+                    </span>
+                </button>
+            </ng-template>
+            <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+
+                <div class="text-center mt-3 mb-3 text-xl font-semibold">Operacional e RH</div>
+                <h5>Equipe Médica e Profisionais</h5>
+                <div class="formgroup-inline">
+                    <div class="field">
+                        <label htmlFor="medicos">Médicos</label>
+                    <p-inputNumber inputId="medicos" formControlName="medicos" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="enfermeiros">Enfermeiros</label>
+                    <p-inputNumber inputId="enfermeiros" formControlName="enfermeiros" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="fisio">Fisioterapeutas</label>
+                    <p-inputNumber inputId="fisio" formControlName="fisioterapeutas" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="nutricionistas">Nutriciobistas</label>
+                    <p-inputNumber inputId="nutricionistas" formControlName="nutricionistas" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="farmaceutico">Farmaceutico</label>
+                    <p-inputNumber inputId="farmaceutico" formControlName="farmaceutico" />
+                    </div>
+                </div>
+
+                <h5>Equipamentos</h5>
+                <div class="formgroup-inline">
+                    <div class="field">
+                        <label htmlFor="equipamentos">Equipamentos disponiveis</label>
+<!-- Equipamentos da Unidade de Saúde -->
+<div class="flex flex-wrap justify-content-center gap-3 mt-3">
+    <p-selectButton
+      formControlName="selectedEquipaments"
+      [options]="equipaments"
+      [multiple]="true"
+      [style]="{'margin-bottom': '20px'}">
+    </p-selectButton>
+  </div>
+  
+  
+
+                    </div>
+                    <div class="field">
+                        <label htmlFor="ambulancias">Ambulancias disponiveis</label>
+                    <p-inputNumber inputId="ambulancias" formControlName="ambulancias" />
+                    </div>
+
+                </div>
+                <div class="flex pt-4 justify-content-between">
+                    <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                    <p-button  (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                </div>
+            </ng-template>
+        </p-stepperPanel>
+        <!-- # STEPS-2 # -->
+
+            <!-- # STEPS-2 # -->
+    <p-stepperPanel>
+        <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+            <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                <span
+                    class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                    [ngClass]="{
+                        'bg-primary border-primary': index <= active,
+                        'surface-border': index > active
+                    }"
+                >
+                    <i class="pi pi-star"></i>
+                </span>
+            </button>
+        </ng-template>
+        <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+
+            <div class="text-center mt-3 mb-3 text-xl font-semibold">Documentação e Regulação</div>
+
+            <h5>Licenças</h5>
+            <div class="formgroup-inline">
+                <div class="field">
+                    <label htmlFor="alvara">Alvará de funcionamento</label>
+                <p-inputNumber inputId="alvara" formControlName="alvara" />
+                </div>
+            </div>
+
+            <h5>Planos de Atendimento de Emergência</h5>
+            <div class="formgroup-inline">
+                <div class="field">
+                    <label htmlFor="planemergencia">Plano para casos de Emergência</label>
+                <p-inputNumber inputId="planemergencia" formControlName="planemergencia" />
+                </div>
+            </div>
+
+            <h5>Convenios</h5>
+            <div class="formgroup-inline">
+                <div class="field">
+                    <label htmlFor="planos">Planos de Saúde e Parcerias</label>
+                <p-inputNumber inputId="planos" formControlName="planos" />
+                </div>
+            </div>
+
+            <h5>Mapeamento de Acessibilidade</h5>
+            <div class="formgroup-inline">
+                <div class="field">
+                    <label htmlFor="cadeirantes">Cadeirantes</label>
+                    <p-dropdown formControlName="cadeirantes" [options]="options" optionLabel="name" placeholder="Selecione" />
+                </div>
+                <div class="field">
+                    <label htmlFor="deficientes">Sinalização para deficientes visuais e auditivos</label>
+                    <p-dropdown formControlName="deficientes" [options]="options" optionLabel="name" placeholder="Selecione" />
+                </div>
+            </div>
+
+            <h5>Avaliação de Indicadores</h5>
+            <div class="formgroup-inline">
+                <div class="field">
+                    <label htmlFor="taxocupation">Taxa de ocupação de leitos</label>
+                <p-inputNumber inputId="taxocupation" aria-describedby="username-help"  formControlName="taxocupation" />
+                <small id="username-help">
+                    (opcional)
+                </small>
+                </div>
+
+                <div class="field">
+                    <label htmlFor="timeattendence">Tempo médio de Atendimento</label>
+                <p-inputNumber inputId="timeattendence" aria-describedby="username-help"  formControlName="timeattendence" />
+                <small id="username-help">
+                    (opcional)
+                </small>
+                </div>
+
+                <div class="field">
+                    <label htmlFor="taxinfec">Taxa de infecção hospitalar</label>
+                <p-inputNumber inputId="taxinfec" aria-describedby="username-help"  formControlName="taxinfec" />
+                <small id="username-help">
+                    (opcional)
+                </small>
+                </div>
+            </div>
+
+            <div class="flex pt-4 justify-content-between">
+                <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+            </div>
+        </ng-template>
+    </p-stepperPanel>
+    <!-- # STEPS-2 # -->
+
+        <!-- # STEPS-2 # -->
+        <p-stepperPanel>
+            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                    <span
+                        class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                        [ngClass]="{
+                            'bg-primary border-primary': index <= active,
+                            'surface-border': index > active
+                        }"
+                    >
+                        <i class="pi pi-star"></i>
+                    </span>
+                </button>
+            </ng-template>
+            <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+                <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 40rem">
+                    <div class="text-center mt-3 mb-3 text-xl font-semibold">Dados de Acesso</div>
+
+                    <div class="field p-fluid">
+                        <p-iconField>
+                            <p-inputIcon>
+                                <i class="pi pi-user"></i>
+                            </p-inputIcon>
+                            <input formControlName="username" pKeyFilter="alpha" [required]="true" pInputText id="username" type="text" placeholder="Name" />
+                        </p-iconField>
+                    </div>
+                    <div class="field p-fluid">
+                        <p-iconField>
+                            <p-inputIcon>
+                                <i class="pi pi-envelope"></i>
+                            </p-inputIcon>
+                            <input pKeyFilter="alphanum" formControlName="email" [required]="true" pInputText id="email" type="email" placeholder="Email" />
+                        </p-iconField>
+                    </div>
+                    <div class="field p-fluid">
+                        <p-password pKeyFilter="alphanum" formControlName="password" [required]="true" [toggleMask]="true" placeholder="Senha" />
+                    </div>
+                    <label>Comfirme sua Senha</label>
+                    <div class="field p-fluid">
+                        <p-password pKeyFilter="alphanum" formControlName="confirmPassword" [required]="true" [toggleMask]="true" placeholder="Confirme a Senha" />
+                    </div>
+                    </div>
+
+                    <label>Código de verificação</label>
+                    <div class="card flex justify-content-center">
+                        <p-inputMask mask="{code : [?999-999-999-999-999-999/99+99-99.99=99]}" formControlName="codeauth" required="true" />
+                    </div>
+        
+                <div class="flex pt-4 justify-content-between">
+                    <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                    <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                </div>
+            </ng-template>
+        </p-stepperPanel>
+        <!-- # STEPS-2 # -->
+
+        <!-- # STEPS-3 # -->
+        <p-stepperPanel>
+            <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                    <span
+                        class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                        [ngClass]="{
+                            'bg-primary border-primary': index <= active,
+                            'surface-border': index > active
+                        }"
+                    >
+                        <i class="pi pi-id-card"></i>
+                    </span>
+                </button>
+            </ng-template>
+            <ng-template pTemplate="content" let-prevCallback="prevCallback">
+                <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 24rem">
+                    <div class="text-center mt-3 mb-3 text-xl font-semibold">Unidade Registrada com sucesso</div>
+                    <div class="text-center">
+                        <img alt="logo" src="https://primefaces.org/cdn/primeng/images/stepper/content.svg" />
+                    </div>
+                </div>
+                <div class="flex pt-4 justify-content-start">
+                    <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" /> 
+                    <p-button label="Concluir Registro" icon="pi pi-check" iconPos="right" styleClass="p-button-success p-button-rounded"
+                    (onClick)="onSubmit()"></p-button>
+  
+                      
+                </div>
+            </ng-template>
+        </p-stepperPanel>
+        <!-- #STEPS3# -->
+</p-stepper>
+</form>
+</div>

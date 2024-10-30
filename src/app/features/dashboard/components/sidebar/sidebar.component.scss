@@ -1,0 +1,98 @@
+#sidebar {
+    width: 250px; /* Largura do sidebar */
+    position: fixed; /* Fixo ao lado do conteúdo */
+    height: 100vh; /* Altura total da página */
+    overflow-y: auto; /* Rolagem vertical se necessário */
+    background-color: #f4f4f4; /* Cor de fundo */
+    transition: all 0.3s ease; /* Transição suave para a abertura e fechamento */
+    border: 1px solid black;
+    text-align: left;
+    z-index: 1000;
+  }
+  
+  .sidebar-menu {
+    padding-top: 25px;
+     /* Espaçamento interno */
+  }
+  a{text-decoration: none;
+    color: black;
+    border-bottom: 1px solid black;
+    border-top: 1px solid black
+  }
+  a:active{
+    background-color: blue;
+    color: white
+  }
+  a:focus{
+    background-color: darkred;
+    color: white
+  }
+  a:hover{
+  
+  }
+  
+  /* Responsividade */
+  @media (max-width: 768px) {
+    #sidebar {
+      
+      height: auto; /* Altura automática */
+      top: 0; /* Fica no topo */
+      left: 0; /* Fica na esquerda */
+      z-index: 1000; /* Para manter na frente */
+      display: none; /* Oculta por padrão */
+    }
+    #sidebar.show {
+      display: block; /* Exibe quando ativada */
+    }
+  
+    /* Estilo para o botão de menu que irá abrir/fechar o sidebar */
+    .sidebar-toggle {
+      display: block; /* Botão de abrir/fechar */
+      margin-bottom: 20px; /* Espaço embaixo do botão */
+    }
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  
+  /* Estilo para manter consistência visual com os links fora dos painéis */
+  .list-group-item {
+    display: block; /* Garante que os itens ocupem a linha inteira */
+    padding: 0.75rem 1rem; /* Adiciona padding aos itens */
+  }
+  
+  
+  /* Aplique um fundo ao painel e ajuste a largura */
+  .mat-expansion-panel {
+    width: 100%;
+  }
+  
+  .mat-expansion-panel-header {
+    width: 100%;
+    padding: 0;
+  }
+  
+  /* Estilo para itens de grupo de lista */
+  .list-group-item {
+    padding-left: 1rem;
+    width: 100%;
+  }
+  
+  /* Ajustes gerais para a busca */
+  .input-group {
+    margin: 1rem 0;
+  }
+  
+  .mat-form-field {
+    width: 100%;
+  }
+  
+  .input-group-text {
+    background-color: transparent;
+    border: none;
+  }
+  

@@ -1,0 +1,69 @@
+{
+	"data": [
+		{
+			"id": "1",
+			"patientId": "101",
+			"patientName": "João da Silva",
+			"doctorId": "201",
+			"doctorName": "Dr. Ana Souza",
+			"date": "2024-11-01",
+			"time": "10:00",
+			"status": "CONFIRMED",
+			"reason": "Consulta de rotina",
+			"notes": "Paciente apresenta quadro de hipertensão.",
+			"category": "Consulta Geral"
+		},
+		{
+			"id": "2",
+			"patientId": "102",
+			"patientName": "Maria Oliveira",
+			"doctorId": "202",
+			"doctorName": "Dr. Carlos Mendes",
+			"date": "2024-11-02",
+			"time": "11:00",
+			"status": "CANCELLED",
+			"reason": "Consulta de emergência",
+			"notes": "Cancelada a pedido do paciente.",
+			"category": "Urgência"
+		},
+		{
+			"id": "3",
+			"patientId": "103",
+			"patientName": "Pedro Almeida",
+			"doctorId": "203",
+			"doctorName": "Dra. Clara Martins",
+			"date": "2024-11-03",
+			"time": "09:30",
+			"status": "PENDING",
+			"reason": "Avaliação de saúde",
+			"notes": "Primeira consulta.",
+			"category": "Consulta Especializada"
+		},
+		{
+			"id": "4",
+			"patientId": "104",
+			"patientName": "Lucas Pereira",
+			"doctorId": "201",
+			"doctorName": "Dr. Ana Souza",
+			"date": "2024-11-04",
+			"time": "15:00",
+			"status": "CONFIRMED",
+			"reason": "Consulta de acompanhamento",
+			"notes": "Verificar evolução do tratamento.",
+			"category": "Consulta Geral"
+		},
+		{
+			"id": "5",
+			"patientId": "105",
+			"patientName": "Juliana Costa",
+			"doctorId": "202",
+			"doctorName": "Dr. Carlos Mendes",
+			"date": "2024-11-05",
+			"time": "14:00",
+			"status": "COMPLETED",
+			"reason": "Retorno de consulta",
+			"notes": "Paciente apresenta melhoria significativa.",
+			"category": "Retorno"
+		}
+	]
+}

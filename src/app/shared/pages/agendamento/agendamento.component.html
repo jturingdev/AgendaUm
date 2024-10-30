@@ -1,0 +1,473 @@
+<div class="register-container mask d-flex bg-image shadow-2-strong" style="background-color: rgba(0, 0, 0, 0.8);">
+  <div class="register-form">
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmitAndBook()">
+      <p-stepper [(activeStep)]="active">
+          <p-stepperPanel>
+  
+              <!-- # STEP - 1 -->
+              <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                  <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                      <span
+                          class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                          [ngClass]="{
+                              'bg-primary border-primary': index <= active,
+                              'surface-border': index > active
+                          }"
+                      >
+                          <i class="pi pi-user"></i>
+                      </span>
+                  </button>
+              </ng-template>
+              <ng-template pTemplate="content" let-nextCallback="nextCallback">
+                  
+                      <div class="text-center mt-3 mb-3 text-xl font-semibold">Dados Pessoais</div>
+                    
+                      
+                          <div class="card">
+                              <div class="p-fluid p-formgrid grid">
+                        
+                                    <!-- Nome -->
+                                    <div class="field">
+                                      <label for="name md:col-6">Nome:</label>
+                                      <input type="text" pInputText id="name" formControlName="name" required placeholder="Nome" />
+                                      <p-message *ngIf="form.get('name')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+                        
+                                    <!-- Data de Nascimento -->
+                                    <div class="field md:col-3">
+                                      <label for="birthDate">Data de Nascimento:</label>
+                                      <p-calendar id="birthDate" [maxDate]="maxDate" formControlName="birthDate" [showIcon]="true" required dateFormat="mm/dd/yy" placeholder="Data de Nascimento"></p-calendar>
+                                      <p-message *ngIf="form.get('birthDate')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+                        
+                                    <!-- Idade -->
+                                    <div class="field md:col-3">
+                                      <label for="age">Idade:</label>
+                                      <p-inputNumber type="number" [min]="16" [max]="150"  id="age" formControlName="age" required placeholder="Idade" />
+                                      <p-message *ngIf="form.get('age')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+                        
+                                    <!-- Gênero -->
+                                    <div class="field md:col-3">
+                                      <label for="gender">Gênero:</label>
+                                      <p-dropdown id="gender" formControlName="gender" [options]="[{label: 'Selecione', value: ''}, {label: 'Masculino', value: 'masculino'}, {label: 'Feminino', value: 'feminino'}, {label: 'Outro', value: 'outro'}]"
+                                                   required placeholder="Selecione"></p-dropdown>
+                                      <p-message *ngIf="form.get('gender')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+  
+                                    <div class="field  md:col-3">
+                                      <!-- CPF -->
+                                      <label for="cpf">CPF:</label>
+                                      <p-inputMask id="cpf" mask="999.999.999-99" formControlName="cpf" required placeholder="CPF" />
+                                      <p-message *ngIf="form.get('cpf')?.touched && form.get('cpf')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+                            
+                                    <div class="field  md:col-3">
+                                      <!-- RG -->
+                                      <label for="rg">RG:</label>
+                                      <p-inputMask mask="999999999999-9" id="rg" formControlName="rg" required placeholder="RG" />
+                                      <p-message *ngIf="form.get('rg')?.touched && form.get('rg')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+
+                                    <div class="field  md:col-3">
+                                      <!-- RG -->
+                                      <label for="susCard">Cartão do Sus:</label>
+                                      <p-inputMask mask="999 9999 9999 9999" id="sus" formControlName="susCard" required placeholder="susCard" />
+                                      <p-message *ngIf="form.get('susCard')?.touched && form.get('susCard')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                                    </div>
+                              </div>
+                          </div>
+                          
+                  <div class="flex pt-4 justify-content-end">
+                      <p-button  (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                  </div>
+              </ng-template>
+          </p-stepperPanel>
+          <!-- # STEP - 1 -->
+  
+          <!-- # STEP - 2 -->
+          <p-stepperPanel >
+              <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                  <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                      <span
+                          class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                          [ngClass]="{
+                              'bg-primary border-primary': index <= active,
+                              'surface-border': index > active
+                          }"
+                      >
+                          <i class="pi pi-star"></i>
+                      </span>
+                  </button>
+              </ng-template>
+              <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+                  <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 60rem">
+                      <div class="text-center mt-3 mb-3 text-xl font-semibold">Contato e Endereço</div>
+  
+                      <div class="card">
+                        <div class="p-fluid p-formgrid grid">
+                          <!-- Telefone com InputMask -->
+              <div class="field md:col-3">
+                  <label for="phone">Telefone:</label>
+                  <p-inputMask mask="(99) 99999-9999" type="text" pInputText id="phone" formControlName="phone" required placeholder="(XX) XXXXX-XXXX"/>
+                  <p-message *ngIf="form.get('phone')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+
+                 <!-- Estado -->
+                 <div class="field md:col-3">
+                  <label for="state">Estado:</label>
+                  <p-dropdown 
+                  [options]="statesWithCities" 
+                  [required]="true"
+                  formControlName="selectedState" 
+                  optionLabel="name" 
+                  [filter]="true" 
+                  filterBy="name" 
+                  [showClear]="true" 
+                  placeholder="Selecione um Estado">
+                </p-dropdown>
+                  <p-message *ngIf="form.get('selectedState')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+    
+                <!-- Cidade -->
+                <div class="field md:col-3">
+                  <label for="city">Cidade:</label>
+                    <p-dropdown 
+                    [options]="cities" 
+                    formControlName="selectedCity" 
+                    [required]="true"
+                    [filter]="true" 
+                    filterBy="name" 
+                    [showClear]="true" 
+                    placeholder="Selecione uma Cidade"
+                    [disabled]="cities.length === 0">
+                  </p-dropdown>
+                  <p-message *ngIf="form.get('selectedCity')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+    
+                <!-- Endereço -->
+                <div class="field md:col-3">
+                  <label for="address">Endereço:</label>
+                  <input type="text" pInputText id="address" formControlName="address" required placeholder="Endereço" />
+                  <p-message *ngIf="form.get('address')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+    
+                <!-- Profissão -->
+                <div class="field md:col-3">
+                  <label for="profession">Profissão:</label>
+                  <p-dropdown 
+                      [options]="profession" 
+                      formControlName="selectedProfession" 
+                      optionLabel="name" 
+                      [filter]="true" 
+                      filterBy="name" 
+                      [showClear]="true" 
+                      placeholder="Profissão">
+                    </p-dropdown>
+                  <p-message *ngIf="form.get('selectedProfession')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+    
+                <!-- Estado Civil -->
+                <div class="field md:col-3">
+                  <label for="maritalStatus">Estado Civil:</label>
+                  <p-dropdown id="maritalStatus" formControlName="maritalStatus"
+                               [options]="[{label: 'Selecione', value: ''}, {label: 'Solteiro', value: 'solteiro'}, {label: 'Casado', value: 'casado'}, {label: 'Divorciado', value: 'divorciado'}, {label: 'Viúvo', value: 'viuvo'}]"
+                               required placeholder="Selecione"></p-dropdown>
+                  <p-message *ngIf="form.get('maritalStatus')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+    
+                <div class="field md:col-3">
+                  <!-- E-mail -->
+                  <p-iconField>
+                    <p-inputIcon>
+                        <i class="pi pi-envelope"></i>
+                    </p-inputIcon>
+                    <input formControlName="email" pInputText id="email" type="email" placeholder="Email" />
+                </p-iconField>
+                  <p-message *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+                          </div>
+                      </div>
+  
+                  </div>
+                  <div class="flex pt-4 justify-content-between">
+                      <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                      <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                  </div>
+              </ng-template>
+              </p-stepperPanel>
+              <!-- # STEP - 2 -->
+  
+                      <!-- # STEP - 3 -->
+          <p-stepperPanel>
+              <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                  <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                      <span
+                          class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                          [ngClass]="{
+                              'bg-primary border-primary': index <= active,
+                              'surface-border': index > active
+                          }"
+                      >
+                          <i class="pi pi-star"></i>
+                      </span>
+                  </button>
+              </ng-template>
+              <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+                  <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 40rem">
+                      <div class="text-center mt-3 mb-3 text-xl font-semibold">Dados de Atendimento</div>
+
+
+                      <div class="field ">
+                        <label for="unitType">Tipo de Unidade Médica:</label>
+      
+                        <p-selectButton 
+                        [required]="true"
+                        [options]="unitButtons"
+                        optionValue="value" 
+                        formControlName="selectedUnit"
+                        (onChange)="toggleSubUnit()"
+                        [style]="{'margin-bottom': '20px'}">
+                      </p-selectButton>
+                    
+                      <div *ngIf="form.get('selectedUnit')?.value">
+                        
+                        <p-selectButton
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subUnit"
+                          
+                          (onChange)="toggleSubSubUnit()"
+                          [style]="{'margin-bottom': '20px'}">
+                        </p-selectButton>
+                    
+                          <!-- Configuração do SelectButton para as sub-subunidades -->
+                          <p-selectButton 
+                          [multiple]="true" 
+                          
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subSubUnit?.[form.get('selectedSubUnit')?.value]"
+                          (onChange)="checkHealthPlan()">
+                          </p-selectButton>
+      
+                          <!-- Campo InputNumber visível quando 'privado_plano' for selecionado -->
+                          <div *ngIf="form.get('selectedsubSubUnit')?.value?.includes('privado_plano')">
+                          <label for="healthPlanNumber">Número do Plano de Saúde:</label>
+                          <p-inputMask
+                            formControlName="healthPlanNumber" 
+                            mode="decimal"
+                           mask="999.999.999-99"
+                            [style]="{'margin-bottom': '20px'}"/>
+                          </div>
+
+                             <!-- Campo InputNumber visível quando 'privado_plano' for selecionado -->
+                             <div *ngIf="form.get('selectedSubUnit')?.value?.includes('clinica_plano')">
+                              <label for="healthPlanNumber">Número do Plano de Saúde:</label>
+                              <p-inputMask
+                                formControlName="healthPlanNumber" 
+                                mode="decimal"
+                               mask="999.999.999-99"
+                                [style]="{'margin-bottom': '20px'}"/>
+                              </div>
+ 
+                      <div class="card">
+                        <div class="p-fluid p-formgrid grid">
+                               <!-- Ficha -->
+                    <!-- Estado -->
+                    <div class="field md:col-6">
+                      <label for="state">Estado:</label>
+
+                      <p-dropdown 
+                      [options]="statesWithCities" 
+                      formControlName="selectedState" 
+                      optionLabel="name" 
+                      [filter]="true" 
+                      filterBy="name" 
+                      [showClear]="true" 
+                      placeholder="Estado">
+                    </p-dropdown>
+
+                      <p-message *ngIf="form.get('selectedState')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                    </div>
+
+                    <div class="field md:col-6">
+                      <label for="city">Cidade:</label>
+                      <p-dropdown 
+                      [options]="cities" 
+                      formControlName="selectedCity" 
+                      [filter]="true" 
+                      filterBy="name" 
+                      [showClear]="true" 
+                      placeholder="Cidade"
+                      [disabled]="cities.length === 0">
+                    </p-dropdown>
+
+                      <p-message *ngIf="form.get('selectedCity')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                    </div>
+
+             
+                 <!-- Unidade de Saúde -->
+                 <div class="field md:col-6">
+                   <label for="establishments">Unidades de Saúde:</label>
+                   <p-dropdown 
+                     [options]="establishments" 
+                     formControlName="selectedEstablishments" 
+                     optionLabel="nome_fantasia" 
+                     [filter]="true" 
+                     filterBy="nome_fantasia" 
+                     [showClear]="true" 
+                     placeholder="Seleciona a unidade"
+                     [disabled]="establishments.length === 0">
+                   </p-dropdown>
+                   <p-message *ngIf="form.get('selectedEstablishments')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                 </div>
+
+                   <!-- Dropdown para Tipo de Atendimento -->
+                   <div class="field md:col-6" *ngIf="form.get('selectedUnit')?.value === 42"> <!-- Verifica se 'UPA' foi selecionado -->
+                    <label for="atendimento">Tipo de Atendimento</label>
+                    <p-dropdown
+                      [options]="AttendenceOptions"
+                      optionValue="value" 
+                      formControlName="selectedAtendimento" 
+                      placeholder="Escolha o Tipo de Atendimento" 
+                      optionLabel="name" />
+                  </div>
+
+                  <div class="field md:col-3" *ngIf="Options && Options.length > 0 && isEvaluationVisible()">
+                    <label for="avaliação">Avaliação</label>
+                    <p-dropdown 
+                      [options]="Options" 
+                      formControlName="selectedEvaluation"
+                      optionLabel="name" 
+                      optionValue="value" 
+                      placeholder="Fez sua avaliação?" 
+                      (onChange)="onEvaluationChange($event.value)" />
+                </div>
+                
+                <div class="field md:col-3" *ngIf="Options && Options.length > 0 && isReferralEnabled()">
+                  <label for="encaminhamento">Encaminhamento</label>
+                  <p-dropdown 
+                    [options]="Options" 
+                    formControlName="selectedReferral" 
+                    optionLabel="name" 
+                    optionValue="value" 
+                    placeholder="Possui Encaminhamento?" 
+                    [disabled]="!(isUnitSelected(selectedUnit) && selectedUnit === 2 && !form.get('selectedEvaluation')?.value)"
+                    (onChange)="form.get('selectedReferral')?.setValue($event.value)" />
+              </div>
+                
+                
+                <div class="field" *ngIf="form.get('selectedReferral')?.value === 1 && isIdentificationVisible()">
+                  <label for="encaminhamentonumber">Identificação do Encaminhamento</label>
+                  <p-fileUpload 
+                    name="demo[]" 
+                    url="./upload.php" 
+                    formControlName="selectedFile"
+                    (onUpload)="onUpload($event)"
+                    [multiple]="true" 
+                    accept="image/*" 
+                    [maxFileSize]="1000000">
+                  </p-fileUpload>
+                  <input 
+                    type="text" 
+                    pInputText 
+                    formControlName="encaminhamentoNumber" 
+                    placeholder="Número do Encaminhamento" 
+                    [disabled]="!form.get('selectedReferral')?.value" />
+                </div>
+                
+                <div class="field md:col-6" *ngIf="isSpecialtyVisible() && specialties && specialties.length > 0">
+                  <label for="especialidade">Especialidade</label>
+                  <p-dropdown 
+                    [options]="specialties"
+                    optionValue="value" 
+                    formControlName="selectedSpecialties" 
+                    placeholder="Escolha uma Especialidade" 
+                    optionLabel="name" />
+                </div>
+
+              <div class="field ">
+                  <label for="ficha">Ficha:</label>
+                  <input type="text" pInputText id="ficha" formControlName="ficha" required placeholder="Ficha" />
+                  <p-message *ngIf="form.get('ficha')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                </div>
+
+    
+                <!-- Motivo da Consulta -->
+                <div class="field">
+                  <label for="consultationReason">Motivo da Consulta:</label>
+                  <textarea pInputTextarea id="consultationReason" formControlName="consultationReason" placeholder="Motivo da Consulta"></textarea>
+                </div>
+                          </div>
+                      </div>
+      
+                      </div>
+                        <p-message *ngIf="form.get('selectedUnit')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                      </div>
+                      <div class="p-fluid">
+                        <h2>Horário da Consulta</h2>
+                        
+                        <div class="p-field">
+                          <label for="datetime">Escolha a data e a hora da consulta:</label>
+                          <p-calendar 
+                            id="datetime" 
+                            formControlName="selectDate"  
+                            [showTime]="true" 
+                            [hourFormat]="'24'" 
+                            [showIcon]="true" 
+                            [minDate]="minDate" 
+                            [disabledDates]="disabledDates" 
+                            (onSelect)="onDateSelect($event)">
+                          </p-calendar>
+                          <p-message *ngIf="form.get('selectDate')?.hasError('required')" severity="error" text="Campo é obrigatório"></p-message>
+                        </div>
+                        
+                      
+                        <div *ngIf="isAvailable && generatedPassword" class="p-mt-3">
+                          <p-button label="{{generatedPassword}}" icon="pi pi-check"></p-button>
+                        </div>
+                      </div>
+                      
+                  </div>
+                  <div class="flex pt-4 justify-content-between">
+                      <p-button (onClick)="prevCallback.emit()" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                      <p-button (onClick)="nextCallback.emit()" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                      
+                  </div>
+              </ng-template>
+          </p-stepperPanel>
+          <!-- # STEP - 3 -->
+
+          <!-- # STEP - 4 -->
+          <p-stepperPanel >
+              <ng-template pTemplate="header" let-onClick="onClick" let-index="index">
+                  <button class="bg-transparent border-none inline-flex flex-column gap-2" (click)="onClick.emit()">
+                      <span
+                          class="border-round border-2 w-3rem h-3rem inline-flex align-items-center justify-content-center"
+                          [ngClass]="{
+                              'bg-primary border-primary': index <= active,
+                              'surface-border': index > active
+                          }"
+                      >
+                          <i class="pi pi-id-card"></i>
+                      </span>
+                  </button>
+              </ng-template>
+              <ng-template pTemplate="content" let-prevCallback="prevCallback">
+                  <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 24rem">
+                      <div class="text-center mt-3 mb-3 text-xl font-semibold">Consulta agendada com sucesso</div>
+                      <div class="text-center">
+                          <img alt="logo" src="https://primefaces.org/cdn/primeng/images/stepper/content.svg" />
+                      </div>
+                  </div>
+                  <div class="flex pt-4 justify-content-start">
+                      <p-button (onClick)="prevCallback.emit()"  label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                      <button type="submit"(click)="onSubmitAndBook()" pButton label="Confirmar" icon="pi pi-check" ></button>
+                  </div>
+              </ng-template>
+          </p-stepperPanel>
+          <!-- # STEP - 3 -->
+
+      </p-stepper>
+  </form>
+  </div>
+</div>
+</div>

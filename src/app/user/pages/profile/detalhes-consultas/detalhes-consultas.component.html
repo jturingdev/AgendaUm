@@ -1,0 +1,30 @@
+<div class="card">
+    <h2>Agendamentos</h2>
+    <div *ngFor="let unit of units">
+        <h3>{{ unit.name }}</h3>
+        <p-timeline [value]="unit.events" layout="horizontal" align="top" styleClass="customized-timeline">
+            <ng-template pTemplate="marker" let-event>
+                <span 
+                    class="flex w-2rem h-2rem align-items-center justify-content-center text-white border-circle z-1 shadow-1" 
+                    [style]="{ 'background-color': event.color }">
+                    <i [class]="event.icon"></i>
+                </span>
+            </ng-template>
+            <ng-template pTemplate="content" let-event>
+                <p-card [header]="event.status" [subheader]="event.date">
+                    <p>{{ event.description }}</p>
+                </p-card>
+            </ng-template>
+        </p-timeline>
+
+        <p-accordion class="w-full" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+            <p-accordionTab header="Detalhes">
+                <p *ngFor="let info of unit.details">
+                    {{ info }}
+                </p>
+                <p-button label="Ação 1" icon="pi pi-check" class="mr-2"></p-button>
+                <p-button label="Ação 2" icon="pi pi-times"></p-button>
+            </p-accordionTab>
+        </p-accordion>
+    </div>
+</div>

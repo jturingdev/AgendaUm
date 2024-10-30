@@ -1,0 +1,132 @@
+<div class="dashboard container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto px-0">
+            <div id="sidebar" class="collapse collapse-horizontal show border-end d-lg-block">
+                <div id="sidebar-nav" class="list-group border-0 rounded-0 text-sm-start min-vh-100">
+                  
+                  <a mat-list-item routerLink="/admin/dashboard" routerLinkActive="active" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                    <span><mat-icon>dashboard</mat-icon> Dashboard</span>
+                   </a>
+                   <a mat-list-item routerLink="/admin/departamentos" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                    <span><mat-icon>group</mat-icon> Departamentos</span>
+                  </a>
+                   <a mat-list-item routerLink="/admin/consultas" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>group</mat-icon> Agendamentos</span>
+                   </a>
+                   <mat-expansion-panel>
+                       <mat-expansion-panel-header>
+                         <a mat-list-item routerLink="/admin/users" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Usuários</span>
+                         </a>
+                       </mat-expansion-panel-header>
+                     
+                       <!-- Conteúdo do painel expansível -->
+                       <div>
+                         <a mat-list-item routerLink="/admin/pacientes" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Pacientes</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/pacientevip" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                          <span><mat-icon>group</mat-icon> PacientesVips</span>
+                        </a>
+                         <a mat-list-item routerLink="/admin/gestor" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                          <span><mat-icon>group</mat-icon> Gestor</span>
+                        </a>
+                         <a mat-list-item routerLink="/admin/medicos" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Médicos</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/enfermeiro" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Enfermeiros</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/farmaceutico" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Farmacêuticos</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/recepcionista" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Recepcionistas</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/contador" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Contadores</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/estudante" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                          <span><mat-icon>group</mat-icon> Estudante</span>
+                        </a>
+                       </div>
+                     </mat-expansion-panel>
+                     
+           
+                     <a mat-list-item routerLink="/admin/unidades-medicas" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                       <span><mat-icon>local_hospital</mat-icon> Unidades Médicas</span>
+                     </a>
+           
+                     <mat-expansion-panel>
+                       <mat-expansion-panel-header>
+                         <a mat-list-item routerLink="/admin/monitorar-unidades" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Monitorar Unidades</span>
+                         </a>
+                       </mat-expansion-panel-header>
+                     
+                       <!-- Conteúdo do painel expansível -->
+                       <div>
+                         <a mat-list-item routerLink="/admin/historico-pagamentos" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Historico Pagamentos</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/banco-sangue" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Banco Sangue</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/doadores" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Doadores</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/medicamentos" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Médicamentos</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/nascimento" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Informar Nascimento</span>
+                         </a>
+                         <a mat-list-item routerLink="/admin/obito" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                           <span><mat-icon>group</mat-icon> Informar Obito</span>
+                         </a>
+                       </div>
+                     </mat-expansion-panel>
+           
+                   <a mat-list-item routerLink="/admin/finance" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>money</mat-icon> Financeiro</span>
+                   </a>
+                   <a mat-list-item routerLink="/admin/events" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>money</mat-icon> Quadro de Eventos</span>
+                     </a>
+                   <a mat-list-item routerLink="/admin/relatorios" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>notes</mat-icon> Relatórios</span>
+                     </a>
+                   <a mat-list-item routerLink="/admin/suporte" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>support</mat-icon> Suporte</span>
+                   </a>
+                   <a mat-list-item routerLink="/admin/settings" class="list-group-item border-end-0 d-inline-block text-truncate" data-bs-parent="#sidebar">
+                     <span><mat-icon>settings</mat-icon> Settings</span>
+                   </a>
+                </div>
+            </div>
+        </div>
+        <main class="col pt-5 ps-md-2 pt-2">
+           
+            <div class="page-header pt-3">
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                   <router-outlet></router-outlet>
+                  
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    window.addEventListener("scroll", function() {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+  </script>

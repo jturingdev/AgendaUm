@@ -1,0 +1,59 @@
+#services {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin:auto;
+  
+
+    .service-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 20px;
+      
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+  
+      .icon {
+        display: inline-block;
+        color: #007bff;
+        transition: transform 0.3s ease;
+  
+        i {
+          animation: bounce 1.5s infinite;
+        }
+      }
+  
+      h5 {
+        font-size: 1.25rem;
+        margin-top: 1rem;
+        color: #343a40;
+      }
+  
+      p {
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+    }
+  }
+  
+  /* Animação personalizada para os ícones */
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+  

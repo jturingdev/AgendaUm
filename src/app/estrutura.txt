@@ -1,0 +1,575 @@
+.
+├── app.component.html
+├── app.component.scss
+├── app.component.spec.ts
+├── app.component.ts
+├── app.config.server.ts
+├── app.config.ts
+├── app.routes.ts
+├── core
+│   ├── guards
+│   │   ├── admin.guard.spec.ts
+│   │   ├── admin.guard.ts
+│   │   ├── contador.guard.spec.ts
+│   │   ├── contador.guard.ts
+│   │   ├── enfermeiro.guard.spec.ts
+│   │   ├── enfermeiro.guard.ts
+│   │   ├── estudante.guard.spec.ts
+│   │   ├── estudante.guard.ts
+│   │   ├── farmaceutico.guard.spec.ts
+│   │   ├── farmaceutico.guard.ts
+│   │   ├── gestor.guard.spec.ts
+│   │   ├── gestor.guard.ts
+│   │   ├── medicos.guard.spec.ts
+│   │   ├── medicos.guard.ts
+│   │   ├── pacientes.guard.spec.ts
+│   │   ├── pacientes.guard.ts
+│   │   ├── paciente-vip.guard.spec.ts
+│   │   ├── paciente-vip.guard.ts
+│   │   ├── recepcionista.guard.spec.ts
+│   │   └── recepcionista.guard.ts
+│   ├── interceptors
+│   ├── modules
+│   │   └── jwt-config
+│   │       └── jwt-config.module.ts
+│   └── services
+│       ├── auth.service.spec.ts
+│       ├── auth.service.ts
+│       ├── services.component.html
+│       ├── services.component.scss
+│       ├── services.component.spec.ts
+│       └── services.component.ts
+├── domain
+│   └── product.ts
+├── estrutura.txt
+├── features
+│   ├── about
+│   │   ├── about.component.html
+│   │   ├── about.component.scss
+│   │   ├── about.component.spec.ts
+│   │   └── about.component.ts
+│   ├── agendamento
+│   │   ├── agendamento.component.html
+│   │   ├── agendamento.component.scss
+│   │   ├── agendamento.component.spec.ts
+│   │   └── agendamento.component.ts
+│   ├── calendar
+│   │   ├── calendar.component.html
+│   │   ├── calendar.component.scss
+│   │   ├── calendar.component.spec.ts
+│   │   └── calendar.component.ts
+│   ├── contact
+│   │   ├── contact.component.html
+│   │   ├── contact.component.scss
+│   │   ├── contact.component.spec.ts
+│   │   └── contact.component.ts
+│   ├── dashboard
+│   │   ├── components
+│   │   │   ├── calendar-dashboard
+│   │   │   │   ├── calendar-dashboard.component.html
+│   │   │   │   ├── calendar-dashboard.component.scss
+│   │   │   │   ├── calendar-dashboard.component.spec.ts
+│   │   │   │   └── calendar-dashboard.component.ts
+│   │   │   ├── charts
+│   │   │   │   ├── basic
+│   │   │   │   │   └── basic
+│   │   │   │   │       ├── basic.component.html
+│   │   │   │   │       ├── basic.component.scss
+│   │   │   │   │       ├── basic.component.spec.ts
+│   │   │   │   │       └── basic.component.ts
+│   │   │   │   ├── combo
+│   │   │   │   │   ├── combo.component.html
+│   │   │   │   │   ├── combo.component.scss
+│   │   │   │   │   ├── combo.component.spec.ts
+│   │   │   │   │   └── combo.component.ts
+│   │   │   │   ├── doughnot
+│   │   │   │   │   ├── doughnot.component.html
+│   │   │   │   │   ├── doughnot.component.scss
+│   │   │   │   │   ├── doughnot.component.spec.ts
+│   │   │   │   │   └── doughnot.component.ts
+│   │   │   │   ├── horizontal
+│   │   │   │   │   ├── horizontal.component.html
+│   │   │   │   │   ├── horizontal.component.scss
+│   │   │   │   │   ├── horizontal.component.spec.ts
+│   │   │   │   │   └── horizontal.component.ts
+│   │   │   │   ├── line
+│   │   │   │   │   ├── line.component.html
+│   │   │   │   │   ├── line.component.scss
+│   │   │   │   │   ├── line.component.spec.ts
+│   │   │   │   │   └── line.component.ts
+│   │   │   │   ├── linestyles
+│   │   │   │   │   ├── linestyles.component.html
+│   │   │   │   │   ├── linestyles.component.scss
+│   │   │   │   │   ├── linestyles.component.spec.ts
+│   │   │   │   │   └── linestyles.component.ts
+│   │   │   │   ├── multiaxis
+│   │   │   │   │   ├── multiaxis.component.html
+│   │   │   │   │   ├── multiaxis.component.scss
+│   │   │   │   │   ├── multiaxis.component.spec.ts
+│   │   │   │   │   └── multiaxis.component.ts
+│   │   │   │   ├── pie
+│   │   │   │   │   ├── pie.component.html
+│   │   │   │   │   ├── pie.component.scss
+│   │   │   │   │   ├── pie.component.spec.ts
+│   │   │   │   │   └── pie.component.ts
+│   │   │   │   ├── polar
+│   │   │   │   │   ├── polar.component.html
+│   │   │   │   │   ├── polar.component.scss
+│   │   │   │   │   ├── polar.component.spec.ts
+│   │   │   │   │   └── polar.component.ts
+│   │   │   │   ├── radar
+│   │   │   │   │   ├── radar.component.html
+│   │   │   │   │   ├── radar.component.scss
+│   │   │   │   │   ├── radar.component.spec.ts
+│   │   │   │   │   └── radar.component.ts
+│   │   │   │   ├── stacked
+│   │   │   │   │   ├── stacked.component.html
+│   │   │   │   │   ├── stacked.component.scss
+│   │   │   │   │   ├── stacked.component.spec.ts
+│   │   │   │   │   └── stacked.component.ts
+│   │   │   │   └── vertical
+│   │   │   │       ├── vertical.component.html
+│   │   │   │       ├── vertical.component.scss
+│   │   │   │       ├── vertical.component.spec.ts
+│   │   │   │       └── vertical.component.ts
+│   │   │   ├── custom-sidenav
+│   │   │   │   ├── custom-sidenav.component.html
+│   │   │   │   ├── custom-sidenav.component.scss
+│   │   │   │   ├── custom-sidenav.component.spec.ts
+│   │   │   │   └── custom-sidenav.component.ts
+│   │   │   ├── modalcomfirmation
+│   │   │   │   ├── modalcomfirmation.component.html
+│   │   │   │   ├── modalcomfirmation.component.scss
+│   │   │   │   ├── modalcomfirmation.component.spec.ts
+│   │   │   │   └── modalcomfirmation.component.ts
+│   │   │   ├── search
+│   │   │   │   ├── search.component.html
+│   │   │   │   ├── search.component.scss
+│   │   │   │   ├── search.component.spec.ts
+│   │   │   │   └── search.component.ts
+│   │   │   ├── searchbar
+│   │   │   │   ├── searchbar.component.html
+│   │   │   │   ├── searchbar.component.scss
+│   │   │   │   ├── searchbar.component.spec.ts
+│   │   │   │   └── searchbar.component.ts
+│   │   │   ├── sidebar
+│   │   │   │   ├── sidebar.component.html
+│   │   │   │   ├── sidebar.component.scss
+│   │   │   │   ├── sidebar.component.spec.ts
+│   │   │   │   └── sidebar.component.ts
+│   │   │   ├── table
+│   │   │   │   ├── table-product
+│   │   │   │   │   └── table-products
+│   │   │   │   │       ├── table-products.component.html
+│   │   │   │   │       ├── table-products.component.scss
+│   │   │   │   │       ├── table-products.component.spec.ts
+│   │   │   │   │       └── table-products.component.ts
+│   │   │   │   └── table-responsive
+│   │   │   │       └── table-responsive
+│   │   │   │           ├── table-responsive.component.html
+│   │   │   │           ├── table-responsive.component.scss
+│   │   │   │           ├── table-responsive.component.spec.ts
+│   │   │   │           └── table-responsive.component.ts
+│   │   │   ├── toolbar
+│   │   │   │   └── basic
+│   │   │   │       ├── toolbar-b.component.html
+│   │   │   │       ├── toolbar-b.component.scss
+│   │   │   │       ├── toolbar-b.component.spec.ts
+│   │   │   │       └── toolbar-b.component.ts
+│   │   │   └── topbar
+│   │   │       ├── topbar.component.html
+│   │   │       ├── topbar.component.scss
+│   │   │       ├── topbar.component.spec.ts
+│   │   │       └── topbar.component.ts
+│   │   └── pages
+│   │       ├── admin
+│   │       │   ├── admin.component.html
+│   │       │   ├── admin.component.scss
+│   │       │   ├── admin.component.spec.ts
+│   │       │   ├── admin.component.ts
+│   │       │   └── dashboard-original.html
+│   │       ├── contador-dashboard
+│   │       │   ├── contador-dashboard.component.html
+│   │       │   ├── contador-dashboard.component.scss
+│   │       │   ├── contador-dashboard.component.spec.ts
+│   │       │   └── contador-dashboard.component.ts
+│   │       ├── dashboard
+│   │       ├── dashboard.component.html
+│   │       ├── dashboard.component.scss
+│   │       ├── dashboard.component.spec.ts
+│   │       ├── dashboard.component.ts
+│   │       ├── detalhes-consultas
+│   │       │   ├── detalhes-consultas.component.html
+│   │       │   ├── detalhes-consultas.component.scss
+│   │       │   ├── detalhes-consultas.component.spec.ts
+│   │       │   └── detalhes-consultas.component.ts
+│   │       ├── detalhes-paciente
+│   │       │   ├── detalhes-paciente.component.html
+│   │       │   ├── detalhes-paciente.component.scss
+│   │       │   ├── detalhes-paciente.component.spec.ts
+│   │       │   └── detalhes-paciente.component.ts
+│   │       ├── enfermeiro-dashboard
+│   │       │   ├── enfermeiro-dashboard.component.html
+│   │       │   ├── enfermeiro-dashboard.component.scss
+│   │       │   ├── enfermeiro-dashboard.component.spec.ts
+│   │       │   └── enfermeiro-dashboard.component.ts
+│   │       ├── estudante-dashboard
+│   │       │   ├── estudante-dashboard.component.html
+│   │       │   ├── estudante-dashboard.component.scss
+│   │       │   ├── estudante-dashboard.component.spec.ts
+│   │       │   └── estudante-dashboard.component.ts
+│   │       ├── farmaceutico-dashboard
+│   │       │   ├── farmaceutico-dashboard.component.html
+│   │       │   ├── farmaceutico-dashboard.component.scss
+│   │       │   ├── farmaceutico-dashboard.component.spec.ts
+│   │       │   └── farmaceutico-dashboard.component.ts
+│   │       ├── gestor-dashboard
+│   │       │   ├── gestor-dashboard.component.html
+│   │       │   ├── gestor-dashboard.component.scss
+│   │       │   ├── gestor-dashboard.component.spec.ts
+│   │       │   └── gestor-dashboard.component.ts
+│   │       ├── items
+│   │       │   ├── banco-sangue
+│   │       │   │   ├── banco-sangue.component.html
+│   │       │   │   ├── banco-sangue.component.scss
+│   │       │   │   ├── banco-sangue.component.spec.ts
+│   │       │   │   └── banco-sangue.component.ts
+│   │       │   ├── consultas
+│   │       │   │   ├── consultas.component.html
+│   │       │   │   ├── consultas.component.scss
+│   │       │   │   ├── consultas.component.spec.ts
+│   │       │   │   └── consultas.component.ts
+│   │       │   ├── contador
+│   │       │   │   ├── contador.component.html
+│   │       │   │   ├── contador.component.scss
+│   │       │   │   ├── contador.component.spec.ts
+│   │       │   │   └── contador.component.ts
+│   │       │   ├── departamento
+│   │       │   │   ├── departamento.component.html
+│   │       │   │   ├── departamento.component.scss
+│   │       │   │   ├── departamento.component.spec.ts
+│   │       │   │   └── departamento.component.ts
+│   │       │   ├── doadores
+│   │       │   │   ├── doadores.component.html
+│   │       │   │   ├── doadores.component.scss
+│   │       │   │   ├── doadores.component.spec.ts
+│   │       │   │   └── doadores.component.ts
+│   │       │   ├── enfermeiro
+│   │       │   │   ├── enfermeiro.component.html
+│   │       │   │   ├── enfermeiro.component.scss
+│   │       │   │   ├── enfermeiro.component.spec.ts
+│   │       │   │   └── enfermeiro.component.ts
+│   │       │   ├── estudante
+│   │       │   │   ├── estudante.component.html
+│   │       │   │   ├── estudante.component.scss
+│   │       │   │   ├── estudante.component.spec.ts
+│   │       │   │   └── estudante.component.ts
+│   │       │   ├── farmaceutico
+│   │       │   │   ├── farmaceutico.component.html
+│   │       │   │   ├── farmaceutico.component.scss
+│   │       │   │   ├── farmaceutico.component.spec.ts
+│   │       │   │   └── farmaceutico.component.ts
+│   │       │   ├── financeiro
+│   │       │   │   ├── financeiro.component.html
+│   │       │   │   ├── financeiro.component.scss
+│   │       │   │   ├── financeiro.component.spec.ts
+│   │       │   │   └── financeiro.component.ts
+│   │       │   ├── folha-pagamento
+│   │       │   │   ├── folha-pagamento.component.html
+│   │       │   │   ├── folha-pagamento.component.scss
+│   │       │   │   ├── folha-pagamento.component.spec.ts
+│   │       │   │   └── folha-pagamento.component.ts
+│   │       │   ├── gestor
+│   │       │   │   ├── gestor.component.html
+│   │       │   │   ├── gestor.component.scss
+│   │       │   │   ├── gestor.component.spec.ts
+│   │       │   │   └── gestor.component.ts
+│   │       │   ├── historico-pagamentos
+│   │       │   │   ├── historico-pagamentos.component.html
+│   │       │   │   ├── historico-pagamentos.component.scss
+│   │       │   │   ├── historico-pagamentos.component.spec.ts
+│   │       │   │   └── historico-pagamentos.component.ts
+│   │       │   ├── informar-nascimento
+│   │       │   │   ├── informar-nascimento.component.html
+│   │       │   │   ├── informar-nascimento.component.scss
+│   │       │   │   ├── informar-nascimento.component.spec.ts
+│   │       │   │   └── informar-nascimento.component.ts
+│   │       │   ├── informar-obito
+│   │       │   │   ├── informar-obito.component.html
+│   │       │   │   ├── informar-obito.component.scss
+│   │       │   │   ├── informar-obito.component.spec.ts
+│   │       │   │   └── informar-obito.component.ts
+│   │       │   ├── medicamentos
+│   │       │   │   ├── medicamentos.component.html
+│   │       │   │   ├── medicamentos.component.scss
+│   │       │   │   ├── medicamentos.component.spec.ts
+│   │       │   │   └── medicamentos.component.ts
+│   │       │   ├── medicos
+│   │       │   │   ├── medicos.component.html
+│   │       │   │   ├── medicos.component.scss
+│   │       │   │   ├── medicos.component.spec.ts
+│   │       │   │   └── medicos.component.ts
+│   │       │   ├── monitorar-unidade-medica
+│   │       │   │   ├── monitorar-unidade-medica.component.html
+│   │       │   │   ├── monitorar-unidade-medica.component.scss
+│   │       │   │   ├── monitorar-unidade-medica.component.spec.ts
+│   │       │   │   └── monitorar-unidade-medica.component.ts
+│   │       │   ├── nova-consulta
+│   │       │   │   ├── nova-consulta.component.html
+│   │       │   │   ├── nova-consulta.component.scss
+│   │       │   │   ├── nova-consulta.component.spec.ts
+│   │       │   │   └── nova-consulta.component.ts
+│   │       │   ├── pacientes
+│   │       │   │   ├── pacientes.component.html
+│   │       │   │   ├── pacientes.component.scss
+│   │       │   │   ├── pacientes.component.spec.ts
+│   │       │   │   └── pacientes.component.ts
+│   │       │   ├── pacientevip
+│   │       │   │   ├── pacientevip.component.html
+│   │       │   │   ├── pacientevip.component.scss
+│   │       │   │   ├── pacientevip.component.spec.ts
+│   │       │   │   └── pacientevip.component.ts
+│   │       │   ├── recepcionista
+│   │       │   │   ├── recepcionista.component.html
+│   │       │   │   ├── recepcionista.component.scss
+│   │       │   │   ├── recepcionista.component.spec.ts
+│   │       │   │   └── recepcionista.component.ts
+│   │       │   ├── relatorio
+│   │       │   │   ├── relatorio.component.html
+│   │       │   │   ├── relatorio.component.scss
+│   │       │   │   ├── relatorio.component.spec.ts
+│   │       │   │   └── relatorio.component.ts
+│   │       │   ├── relatorio-patologia
+│   │       │   │   ├── relatorio-patologia.component.html
+│   │       │   │   ├── relatorio-patologia.component.scss
+│   │       │   │   ├── relatorio-patologia.component.spec.ts
+│   │       │   │   └── relatorio-patologia.component.ts
+│   │       │   └── unidades-medicas
+│   │       │       ├── unidades-medicas.component.html
+│   │       │       ├── unidades-medicas.component.scss
+│   │       │       ├── unidades-medicas.component.spec.ts
+│   │       │       └── unidades-medicas.component.ts
+│   │       ├── medicos-dashboard
+│   │       │   ├── medicos-dashboard.component.html
+│   │       │   ├── medicos-dashboard.component.scss
+│   │       │   ├── medicos-dashboard.component.spec.ts
+│   │       │   └── medicos-dashboard.component.ts
+│   │       ├── paciente-dashboard
+│   │       │   ├── paciente-dashboard.component.html
+│   │       │   ├── paciente-dashboard.component.scss
+│   │       │   ├── paciente-dashboard.component.spec.ts
+│   │       │   └── paciente-dashboard.component.ts
+│   │       ├── pacientevip-dashboard
+│   │       │   ├── pacientevip-dashboard.component.html
+│   │       │   ├── pacientevip-dashboard.component.scss
+│   │       │   ├── pacientevip-dashboard.component.spec.ts
+│   │       │   └── pacientevip-dashboard.component.ts
+│   │       └── recepcionista-dashboard
+│   │           ├── recepcionista-dashboard.component.html
+│   │           ├── recepcionista-dashboard.component.scss
+│   │           ├── recepcionista-dashboard.component.spec.ts
+│   │           └── recepcionista-dashboard.component.ts
+│   ├── error-page
+│   │   ├── error-page.component.html
+│   │   ├── error-page.component.scss
+│   │   ├── error-page.component.spec.ts
+│   │   └── error-page.component.ts
+│   ├── events
+│   │   ├── events.component.html
+│   │   ├── events.component.scss
+│   │   ├── events.component.spec.ts
+│   │   └── events.component.ts
+│   ├── home
+│   │   ├── home.component.html
+│   │   ├── home.component.scss
+│   │   ├── home.component.spec.ts
+│   │   └── home.component.ts
+│   ├── login
+│   │   ├── login.component.html
+│   │   ├── login.component.scss
+│   │   ├── login.component.spec.ts
+│   │   └── login.component.ts
+│   ├── prices
+│   │   ├── prices.component.html
+│   │   ├── prices.component.scss
+│   │   ├── prices.component.spec.ts
+│   │   └── prices.component.ts
+│   ├── quadro-noticias
+│   │   ├── quadro-noticias.component.html
+│   │   ├── quadro-noticias.component.scss
+│   │   ├── quadro-noticias.component.spec.ts
+│   │   └── quadro-noticias.component.ts
+│   ├── register
+│   │   ├── register.component.html
+│   │   ├── register.component.scss
+│   │   ├── register.component.spec.ts
+│   │   └── register.component.ts
+│   ├── suporte
+│   │   ├── suporte.component.html
+│   │   ├── suporte.component.scss
+│   │   ├── suporte.component.spec.ts
+│   │   └── suporte.component.ts
+│   └── unauthorized
+│       ├── unauthorized.component.html
+│       ├── unauthorized.component.scss
+│       ├── unauthorized.component.spec.ts
+│       └── unauthorized.component.ts
+├── flags.css
+├── imports.ts
+├── karma.config.js
+├── layout
+│   ├── api
+│   │   ├── api.component.html
+│   │   ├── api.component.scss
+│   │   ├── api.component.spec.ts
+│   │   └── api.component.ts
+│   ├── config
+│   │   └── config
+│   │       ├── config.component.html
+│   │       ├── config.component.scss
+│   │       ├── config.component.spec.ts
+│   │       └── config.component.ts
+│   ├── layout.component.html
+│   ├── layout.component.scss
+│   ├── layout.component.spec.ts
+│   ├── layout.component.ts
+│   ├── main
+│   │   └── navigation
+│   │       ├── navigation.service.spec.ts
+│   │       └── navigation.service.ts
+│   ├── menu.service.spec.ts
+│   ├── menu.service.ts
+│   └── service
+├── sakaimenu
+│   ├── api
+│   │   └── menuchangeevent.ts
+│   ├── app.footer.component.html
+│   ├── app.footer.component.ts
+│   ├── app.layout.component.html
+│   ├── app.layout.component.ts
+│   ├── app.layout.module.ts
+│   ├── app.menu.component.html
+│   ├── app.menu.component.ts
+│   ├── app.menuitem.component.ts
+│   ├── app.menu.service.ts
+│   ├── app.sidebar.component.html
+│   ├── app.sidebar.component.ts
+│   ├── app.topbar.component.html
+│   ├── app.topbar.component.ts
+│   ├── components
+│   │   ├── app.config.component.html
+│   │   ├── app.config.component.ts
+│   │   └── config.module.ts
+│   ├── config
+│   │   ├── app.config.component.html
+│   │   ├── app.config.component.ts
+│   │   └── config.module.ts
+│   ├── service
+│   │   └── app.layout.service.ts
+│   └── styles.scss
+├── services
+│   ├── product.service.spec.ts
+│   ├── product.service.ts
+│   ├── services.service.spec.ts
+│   └── services.service.ts
+├── shared
+│   ├── directives
+│   ├── layout
+│   │   └── components
+│   │       ├── customtreecomponent
+│   │       │   ├── customtreecomponent.component.html
+│   │       │   ├── customtreecomponent.component.scss
+│   │       │   ├── customtreecomponent.component.spec.ts
+│   │       │   └── customtreecomponent.component.ts
+│   │       ├── footer
+│   │       │   ├── footer.component.html
+│   │       │   ├── footer.component.scss
+│   │       │   ├── footer.component.spec.ts
+│   │       │   └── footer.component.ts
+│   │       ├── header
+│   │       │   ├── header.component.html
+│   │       │   ├── header.component.scss
+│   │       │   ├── header.component.spec.ts
+│   │       │   └── header.component.ts
+│   │       ├── header-dashboard
+│   │       │   ├── header-dashboard.component.html
+│   │       │   ├── header-dashboard.component.scss
+│   │       │   ├── header-dashboard.component.spec.ts
+│   │       │   └── header-dashboard.component.ts
+│   │       ├── loading
+│   │       │   ├── loading.component.html
+│   │       │   ├── loading.component.scss
+│   │       │   ├── loading.component.spec.ts
+│   │       │   └── loading.component.ts
+│   │       ├── menu
+│   │       │   ├── menu.component.html
+│   │       │   ├── menu.component.scss
+│   │       │   ├── menu.component.spec.ts
+│   │       │   └── menu.component.ts
+│   │       └── menuitem
+│   │           ├── menuitem.component.html
+│   │           ├── menuitem.component.scss
+│   │           ├── menuitem.component.spec.ts
+│   │           └── menuitem.component.ts
+│   └── pipes
+├── test
+│   ├── test.component.html
+│   ├── test.component.scss
+│   ├── test.component.spec.ts
+│   └── test.component.ts
+├── test.ts
+├── user
+│   ├── components
+│   │   └── notification
+│   │       ├── notification.component.html
+│   │       ├── notification.component.scss
+│   │       ├── notification.component.spec.ts
+│   │       └── notification.component.ts
+│   └── pages
+│       ├── doacao-sangue
+│       │   ├── doacao-sangue.component.html
+│       │   ├── doacao-sangue.component.scss
+│       │   ├── doacao-sangue.component.spec.ts
+│       │   └── doacao-sangue.component.ts
+│       ├── formulario-agendamento
+│       │   ├── formulario-agendamento.component.html
+│       │   ├── formulario-agendamento.component.scss
+│       │   ├── formulario-agendamento.component.spec.ts
+│       │   └── formulario-agendamento.component.ts
+│       ├── lista-consultas
+│       │   ├── lista-consultas.component.html
+│       │   ├── lista-consultas.component.scss
+│       │   ├── lista-consultas.component.spec.ts
+│       │   └── lista-consultas.component.ts
+│       ├── nascimento
+│       │   ├── nascimento.component.html
+│       │   ├── nascimento.component.scss
+│       │   ├── nascimento.component.spec.ts
+│       │   └── nascimento.component.ts
+│       ├── obito
+│       │   ├── obito.component.html
+│       │   ├── obito.component.scss
+│       │   ├── obito.component.spec.ts
+│       │   └── obito.component.ts
+│       ├── profile
+│       │   ├── profile.component.html
+│       │   ├── profile.component.scss
+│       │   ├── profile.component.spec.ts
+│       │   └── profile.component.ts
+│       ├── settings
+│       │   ├── settings.component.html
+│       │   ├── settings.component.scss
+│       │   ├── settings.component.spec.ts
+│       │   └── settings.component.ts
+│       └── user-management
+│           ├── user-management.component.html
+│           ├── user-management.component.scss
+│           ├── user-management.component.spec.ts
+│           └── user-management.component.ts
+└── users
+    ├── users.component.html
+    ├── users.component.scss
+    ├── users.component.spec.ts
+    └── users.component.ts
+
+130 directories, 443 files

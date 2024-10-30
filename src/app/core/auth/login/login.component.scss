@@ -1,0 +1,55 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    background-image: url('https://img.freepik.com/free-photo/happy-doctor-holding-clipboard-with-patients_1098-2176.jpg?t=st=1728483682~exp=1728487282~hmac=8d0de86a6f9bee3554276b01c010f3a5dcd4a827cc292c10a866c2f471d69355&w=1060'); /* Substitua pela URL da sua imagem */
+    background-size: cover; /* Para cobrir toda a tela */
+    background-position: center; /* Para centralizar a imagem */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.p-dialog-content {
+  text-align: center; // Centraliza o texto no conteúdo do modal
+}
+
+.p-dialog-footer {
+  display: flex;
+  justify-content: center; // Centraliza o botão no rodapé
+}
+
+.p-dialog-titlebar-icon {
+  margin-right: 0.5rem; // Espaçamento à direita do ícone
+}
+
+
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('https://img.freepik.com/free-photo/happy-doctor-holding-clipboard-with-patients_1098-2176.jpg?t=st=1728483682~exp=1728487282~hmac=8d0de86a6f9bee3554276b01c010f3a5dcd4a827cc292c10a866c2f471d69355&w=1060'); /* Substitua pelo URL da sua imagem */
+    background-size: cover;
+    background-position: center;
+  }
+  
+  
+  .login-form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .full-width {
+    width: 100%;
+  }
+  
+  .button-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+  
+  .remember-me {
+    margin: 1rem 0;
+  }
+  

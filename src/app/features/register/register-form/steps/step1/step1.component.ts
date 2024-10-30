@@ -1,0 +1,44 @@
+import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { RegisterService } from '../../../../../core/services/register.service';
+import { ImportsModule } from '../../../../../imports';
+
+@Component({
+  selector: 'app-step1',
+  standalone: true,
+  imports: [ImportsModule],
+  templateUrl: './step1.component.html',
+  styles: [
+    `
+    .p-stepper {
+        flex-basis: 50rem;
+    } 
+    `
+],
+  styleUrl: './step1.component.scss'
+})
+export class Step1Component {
+
+  @Input() active: number = 0;  // Índice do passo ativo
+  @Output() stepChange = new EventEmitter<number>();  // Emissão de mudança de passo
+
+  name: string | null | undefined = null;
+  email: string | null | undefined = null;
+  password: string | null | undefined = null;
+  
+  stepData: any = {};
+
+  constructor(private registrationService: RegisterService) {
+    // Carrega os dados armazenados para este passo, se existirem
+    this.stepData = this.registrationService.getStepData(1) || {};
+  }
+
+  // Função chamada quando o usuário avança para o próximo passo
+  nextStep() {
+    // Salva os dados atuais no serviço
+    this.registrationService.setStepData(1, this.stepData);
+    this.active++;
+    this.stepChange.emit(this.active);
+    // Avança para o próximo passo
+    // Código para avançar, por exemplo, mudar o valor de uma variável ou chamar uma função no componente pai
+  }
+}

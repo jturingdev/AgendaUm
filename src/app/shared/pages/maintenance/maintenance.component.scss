@@ -1,0 +1,111 @@
+/* styles.css */
+
+/* Reset de margens e padding */
+body, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc); /* Gradiente de fundo */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Remover scroll se necessário */
+  }
+  
+  /* Container principal */
+  .maintenance-container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.9); /* Fundo semi-transparente */
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    animation: float 6s ease-in-out infinite; /* Animação de flutuação */
+  }
+  
+  /* Conteúdo centralizado */
+  .content {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #333;
+  }
+  
+  /* Estilos do título */
+  h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 1rem;
+    animation: fadeIn 2s ease-in-out; /* Animação de fade-in */
+  }
+  
+  /* Parágrafo de descrição */
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #555;
+  }
+  
+  /* Imagem do logo */
+  .logo {
+    width: 100px;
+    margin-bottom: 2rem;
+    animation: bounce 2s infinite; /* Animação de "pular" */
+  }
+  
+  /* Ícones animados */
+  .icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Estilos dos ícones */
+  .icons i {
+    font-size: 3rem;
+    color: #2575fc;
+    animation: spin 2s linear infinite; /* Animação de rotação */
+  }
+  
+  /* Imagem ilustrativa */
+  .illustration {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1rem;
+    border-radius: 10px;
+    animation: fadeInUp 3s ease-out; /* Animação de fade-in com subida */
+  }
+  
+  /* Animações */
+  
+  /* Animação de rotação */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Animação de flutuação */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Animação de fade-in */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* Animação de fade-in com subida */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Animação de pulo */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  

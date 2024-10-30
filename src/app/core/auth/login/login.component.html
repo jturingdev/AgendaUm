@@ -1,0 +1,75 @@
+<div class="card flex justify-content-center">
+  <p-dialog header="Erro de Login" [closable]="false" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }">
+    <button type="button" class="p-dialog-titlebar-close" (click)="onClose()">
+      <i class="pi pi-times"></i>
+    </button>
+    <div class="p-dialog-titlebar-icon">
+      <i class="pi pi-exclamation-triangle" style="color: red; font-size: 1.5rem;"></i>
+    </div>
+
+    <div class="flex align-items-center gap-3 mb-3"></div>
+
+    <div class="p-dialog-content">
+      <p>As credenciais que você inseriu são inválidas. Por favor, verifique seu nome de usuário e senha.</p>
+    </div>
+  </p-dialog>
+</div>
+
+<div class="card">
+  <div class="flex flex-column gap-2 mx-auto" style="min-height: 16rem; max-width: 20rem">
+  <form class="login-form" *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="text-center mt-3 mb-3 text-xl font-semibold">Login</div>
+
+    <div class="full-width">
+      <label for="userType">Tipo de Usuário</label>
+      <p-dropdown 
+        formControlName="userType" 
+        [options]="userTypes" 
+        [placeholder]="'Selecione um Tipo de Usuário'" 
+        required 
+        name="userType">
+      </p-dropdown>
+    </div>
+
+    <div class="field p-fluid">
+      <p-iconField>
+          <p-inputIcon>
+              <i class="pi pi-envelope"></i>
+          </p-inputIcon>
+          <input pKeyFilter="alphanum" formControlName="username" [required]="true" pInputText id="username" type="text" placeholder="Digite seu nome de usuário" />
+      </p-iconField>
+  </div>
+
+  <div class="field p-fluid">
+    <p-password pKeyFilter="alphanum" formControlName="password" [required]="true" [toggleMask]="true" placeholder="Senha" />
+</div>
+
+    <div class="remember-me">
+      <p-checkbox 
+        formControlName="rememberMe" 
+        name="rememberMe" 
+        label="Lembrar-me">
+      </p-checkbox>
+    </div>
+
+    <div class="button-container">
+      <p-button 
+              type="submit" 
+              formControlName="login"
+              label="Logar" 
+              class="p-button-primary"/>
+      
+      <p-button 
+              type="button" 
+              (click)="onForgotPassword()" 
+              label="Esqueci a Senha" 
+              class="p-button-text"/>
+      <p-button 
+              type="button" 
+              (click)="onLoginWithGoogle()" 
+              label="Logar com Google" 
+              class="p-button-text"/>
+    </div>
+  </form>
+</div>
+</div>

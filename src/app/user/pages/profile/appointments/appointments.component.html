@@ -1,0 +1,21 @@
+<div class="card">
+    <p-toolbar>
+        <div class="p-toolbar-group-left flex flex-wrap">
+            <span class="p-buttonset">
+				<button pButton pRipple label="New" icon="pi pi-plus"></button>
+				<button pButton pRipple label="Delete" icon="pi pi-trash"></button>
+			</span>
+
+            <i class="pi pi-bars p-toolbar-separator"></i>
+
+           
+            <button pButton type="button" icon="pi pi-print" class="p-button-danger"></button>
+        </div>
+
+        <div class="p-toolbar-group-right">
+            <p-splitButton label="Save" icon="pi pi-check" [model]="items"></p-splitButton>
+        </div>
+    </p-toolbar>
+</div>
+  <full-calendar [options]="calendarOptions"></full-calendar>
+  

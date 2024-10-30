@@ -1,0 +1,11 @@
+
+
+  <!-- Exibir resultados da pesquisa -->
+<ul class="list-group mt-3">
+    <li class="list-group-item" *ngFor="let item of filteredItems">
+      {{ item }}
+    </li>
+    <li *ngIf="filteredItems.length === 0" class="list-group-item">
+      Nenhum resultado encontrado.
+    </li>
+  </ul>

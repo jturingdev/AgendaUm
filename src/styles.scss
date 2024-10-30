@@ -1,0 +1,39 @@
+/*
+@use '@angular/material' as mat;
+
+// Include the common styles for Angular Material.
+@include mat.core();
+
+// Define the theme object.
+$AgendaUm-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+:root {
+  @include mat.all-component-themes($AgendaUm-theme);
+}*/
+
+// Import Bootstrap CSS
+$gutter: 1rem; //for primeflex grid system
+
+@import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+@import '../node_modules/bootstrap-icons/font/bootstrap-icons.min.css';
+
+@import "assets/styles/layout/layout.scss";
+@import "assets/styles/flags/flags.css";
+@import "assets/styles/badges.scss";
+@import "assets/styles/code.scss";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}

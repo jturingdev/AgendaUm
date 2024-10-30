@@ -1,0 +1,29 @@
+<nav id="sidebar" 
+class="col-auto col-md-3 col-lg-2 px-0 bg-light min-vh-100" 
+[ngClass]="{'d-none': !sidebarVisible, 'd-md-block': sidebarVisible}">
+<div class="sidebar-menu w-100">
+   <a pButton routerLink="/admin/dashboard" routerLinkActive="active" label="Dashboard" icon="pi pi-fw pi-home" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/departamentos" routerLinkActive="active" label="Departamentos" icon="pi pi-fw pi-users" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/consultas" routerLinkActive="active" label="Agendamentos" icon="pi pi-fw pi-calendar" class="p-button-text w-100"></a>
+
+   <p-panel header="Usuários" [toggleable]="true">
+       <ng-container *ngFor="let user of userTypes">
+           <a pButton [routerLink]="user.link" routerLinkActive="active" [label]="user.label" [icon]="user.icon" class="p-button-text w-100"></a>
+       </ng-container>
+   </p-panel>
+
+   <a pButton routerLink="/admin/unidades-medicas" routerLinkActive="active" label="Unidades Médicas" icon="pi pi-fw pi-hospital" class="p-button-text w-100"></a>
+
+   <p-panel header="Monitorar Unidades" [toggleable]="true">
+       <ng-container *ngFor="let monitor of monitorTypes">
+           <a pButton [routerLink]="monitor.link" routerLinkActive="active" [label]="monitor.label" [icon]="monitor.icon" class="p-button-text w-100"></a>
+       </ng-container>
+   </p-panel>
+
+   <a pButton routerLink="/admin/finance" routerLinkActive="active" label="Financeiro" icon="pi pi-fw pi-money-bill" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/events" routerLinkActive="active" label="Quadro de Eventos" icon="pi pi-fw pi-calendar" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/relatorios" routerLinkActive="active" label="Relatórios" icon="pi pi-fw pi-file" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/suporte" routerLinkActive="active" label="Suporte" icon="pi pi-fw pi-info" class="p-button-text w-100"></a>
+   <a pButton routerLink="/admin/settings" routerLinkActive="active" label="Configurações" icon="pi pi-fw pi-cog" class="p-button-text w-100"></a>
+</div>
+</nav>

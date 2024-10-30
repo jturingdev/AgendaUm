@@ -1,0 +1,28 @@
+ <!-- Background image -->
+<div class="register-container mask d-flex bg-image shadow-2-strong" style="background-color: rgba(0, 0, 0, 0.8);">
+  <div class="register-form">
+    <ng-container *ngIf="!showStepComponent; else steps">
+      <h1>Cadastro da Unidade de Saúde</h1>
+      <p>
+        Nesta etapa, você irá registrar as informações da sua unidade de saúde, incluindo dados de contato, serviços oferecidos e informações do gestor.
+      </p>
+      <p>
+        O cadastro será realizado em 4 etapas. Você poderá revisar todas as informações antes de concluir.
+      </p>
+      <button (click)="startRegistration()" class="btn btn-primary">Começar Cadastro</button>
+
+      <p class="support-info">
+        Se você tiver alguma dúvida durante o cadastro, entre em contato com o suporte em <a href="mailto:support@example.com">support</a>.
+      </p>
+
+      <p class="privacy-policy">
+        Leia nossa <a href="/privacy-policy">política de privacidade</a> para mais informações sobre como tratamos seus dados.
+      </p>
+    </ng-container>
+
+    <!-- O conteúdo dos passos será renderizado aqui quando o botão for clicado -->
+    <ng-template #steps>
+      <app-register-form></app-register-form> <!-- Exibe o componente dos passos -->
+    </ng-template>
+   </div>
+  </div>

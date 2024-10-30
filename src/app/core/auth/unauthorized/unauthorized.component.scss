@@ -1,0 +1,72 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba($color: #000000, $alpha: 1.0);
+    color: #212529;
+    font-family: 'Roboto', sans-serif;
+}
+
+.container-403 {
+    text-align: center;
+    max-width: 600px;
+    margin:auto;
+    align-items: center;
+    justify-items: center;
+
+}
+
+.error-code {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #dc3545;
+}
+
+.error-message {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.error-description {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+.btn-login {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #bb2d3b;
+    border-color: #bb2d3b;
+}
+
+.animate-slide {
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide {
+    animation: slide-in 0.5s ease-out;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

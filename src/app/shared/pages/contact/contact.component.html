@@ -1,0 +1,35 @@
+<!-- Seção de Contato -->
+<section class="contact-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Entre em Contato</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h3 class="mb-3">Formulário de Contato</h3>
+                <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nome</label>
+                        <input type="text" id="name" class="form-control" required ngModel name="name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" id="email" class="form-control" required ngModel name="email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Mensagem</label>
+                        <textarea id="message" class="form-control" rows="4" required ngModel name="message"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h3 class="mb-3">Informações de Contato</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Endereço: Rua Exemplo, 123 - Cidade, Estado</p>
+                <p><i class="fas fa-phone"></i> Telefone: (00) 1234-5678</p>
+                <p><i class="fas fa-envelope"></i> E-mail: contato</p>
+                <p><i class="fas fa-clock"></i> Horário de Atendimento: Segunda a Sexta, 8h às 18h</p>
+            </div>
+        </div>
+    </div>
+</section>

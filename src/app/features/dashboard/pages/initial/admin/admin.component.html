@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+    <div class="cards-container">
+
+        <div class="card bg-primary mb-3" style="max-width: 18rem;">
+            <div class="card-body">
+                <i class="pi pi-chart-line card-icon"></i>
+                <h5 class="card-title">Total de consultas</h5>
+                <h3>{{ totalConsultas }}</h3>
+                <p>+10% desde a última semana</p>
+
+            </div>
+        </div>
+        
+        <div class="card bg-secondary mb-3" style="max-width: 18rem;">
+            <div class="card-body">
+                <i class="pi pi-users card-icon"></i>
+                <h5 class="card-title">Consultas Pendentes</h5>
+                <h3>{{ consultasPendentes }}</h3>
+                <p>150 novos usuários</p>
+            </div>
+        </div>
+
+        <div class="card bg-danger mb-3" style="max-width: 18rem;">
+            <div class="card-body">
+                <i class="pi pi-money-bill card-icon"></i>
+                <h5 class="card-title">Total de Pacientes</h5>
+                <h3>{{ totalPacientes }}</h3>
+                <p>R$ 2.000,00</p>
+
+            </div>
+        </div>
+
+        <div class="card bg-success mb-3" style="max-width: 18rem;">
+            <div class="card-body">
+                <i class="pi pi-calendar card-icon"></i>
+                <h5 class="card-title">Alertas</h5>
+                <h3>{{ alertas }}</h3>
+                <p>+5 agendamentos hoje</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart bg-white" ><p-chart type="line" [data]="lineChartData" [options]="lineChartOptions" ></p-chart></div>
+        <div class="chart bg-white"><p-chart type="pie" [data]="pieChartData" [options]="pieChartOptions" ></p-chart></div>
+    </div>
+</div>
+
+
+  <!-- Table Section -->
+  <div class="table-container">
+    <p-panel header="Agenda do Dia" styleClass="agenda-panel">
+      <p-table [value]="agendaDoDia" responsiveLayout="scroll" >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-consulta>
+          <tr>
+            <td>{{ consulta.hora }}</td>
+            <td>{{ consulta.paciente }}</td>
+            <td>{{ consulta.medico }}</td>
+            <td>{{ consulta.status }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-panel>
+  </div>

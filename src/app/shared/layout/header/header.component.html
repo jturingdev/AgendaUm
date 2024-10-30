@@ -1,0 +1,79 @@
+<!-- Navbar -->
+<nav *ngIf="showNavbar"  class="navbar fixed-top scrolling-navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid justify-content-between">
+    <!-- Brand -->
+    <a class="navbar-brand me-2 mb-1 d-flex align-items-center" href="#">
+      <img src="https://i.ibb.co/xLzfrpm/medicine.gif"
+        height="40" alt=""
+        loading="lazy" style="margin-top: 2px;"/>
+    </a>
+
+    <!-- Toggle button for mobile view -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <!-- Left elements -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item active">
+          <a routerLink="" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg" aria-current="page">Home</a>
+        </li>
+        <li class="nav-item ">
+          <a routerLink="/services" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg">Serviços</a>
+        </li>
+        <li class="nav-item ">
+          <a routerLink="/agendamento" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg">Agendamentos</a>
+        </li>
+        <li class="nav-item ">
+          <a (click)="goToDashboard()" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/prices" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg" >Preço</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/contact" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg">Contato</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/about" tabindex="-1" role="button" routerLinkActive="active" class="nav-link btn btn-outline-primary btn-lg">Sobre</a>
+        </li>
+      </ul>
+    </div>
+    <!-- Left elements -->
+
+    
+
+    <ul class="navbar-nav flex-row"></ul>
+    <!-- Right elements -->
+    <ul class="navbar-nav flex-row">
+      <form class="container-fluid justify-content-start">
+        <button routerLink="/login" class="btn btn-outline-success me-2" type="button">Login</button>
+        <button routerLink="/register" class="btn btn-sm btn-outline-secondary" type="button">Cadastrar</button>
+      </form>
+
+      <li class="nav-item dropdown me-3 me-lg-1">
+        <a class="nav-link dropdown-toggle d-sm-flex align-items-sm-center"
+          href="#" id="profileDropdown"
+          role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <img src="https://mdbootstrap.com/img/new/avatars/1.webp" class="rounded-circle"
+            height="22" alt="" loading="lazy"/>
+          <strong class="d-none d-sm-block ms-1">John</strong>
+          <span class="badge rounded-pill bg-danger">6</span>
+        </a>
+        <ul
+          class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+          <li><a routerLink="/profile" class="dropdown-item" > <i class="fas fa-user-alt pe-2"></i>Perfil</a></li>
+          <li><a routerLink="/settings" class="dropdown-item" > <i class="fas fa-cog pe-2"></i>Configurações</a></li>
+          <li><a (click)="onLogout()" class="dropdown-item" href="#"> <i class="fas fa-door-open pe-2"></i>Sair</a></li>
+        </ul>
+      </li>
+    </ul>
+    <!-- Right elements -->
+  </div>
+</nav>
+<!-- Navbar -->
+
+
+

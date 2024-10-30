@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Jonatã Mendes">
+  <meta name="Description" content="">
+  <meta name="Keywords" content="">
+  <title>AgendaUm</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta name="theme-color" content="#1976d2">
+</head>
+<body class="mat-typography">
+  
+  <app-root></app-root>
+  <base href="/">
+  <noscript>Please enable JavaScript to continue using this application.</noscript>
+
+  <script>
+    window.addEventListener("scroll", function() {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+  </script>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleButton = document.querySelector('.navbar-toggler');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleButton.addEventListener('click', function() {
+        sidebar.classList.toggle('show'); // Alterna a classe 'show' para o sidebar
+    });
+});
+
+
+  </script>
+
+<script>
+  window.addEventListener("scroll", function() {
+      const navbar = document.querySelector(".navbar");
+      if (navbar) {
+          navbar.classList.toggle("scrolled", window.scrollY > 50);
+      }
+  });
+</script>
+</body>
+</html>

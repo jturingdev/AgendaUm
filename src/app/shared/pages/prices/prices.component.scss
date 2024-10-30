@@ -1,0 +1,52 @@
+// Estilização SCSS para a seção de preços
+.pricing-section {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    align-items: center;
+    justify-content: center;
+    .plan-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+  
+    .price {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 1rem;
+    }
+  
+    .pricing-card {
+      border: 1px solid #e0e0e0;
+      transition: transform 0.3s;
+  
+      &:hover {
+        transform: scale(1.05);
+      }
+  
+      &.highlighted {
+        border: 2px solid #007bff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+  
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li {
+          padding: 0.5rem 0;
+          font-size: 0.9rem;
+        }
+      }
+  
+      .btn {
+        width: 100%;
+        font-size: 1rem;
+        padding: 0.75rem;
+      }
+    }
+  }
+  

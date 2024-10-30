@@ -1,0 +1,220 @@
+*,*::after,*::before{
+  box-sizing: border-box;
+}
+
+.dashboard {
+    display: flex; /* Flex para o layout */
+  }
+
+  #sidebar {
+    transition: all 0.3s ease; /* Para uma transição suave */
+}
+
+#sidebar.show {
+    display: block; /* Ou flex, dependendo do seu layout */
+}
+
+@media (min-width: 1920px) { /* Ajuste a largura mínima conforme necessário */
+    #sidebar {
+        display: block; /* Mostrar o sidebar por padrão em telas grandes */
+    }
+}
+
+  #sidebar {
+    width: 300px; /* Largura do sidebar */
+    position: fixed; /* Fixo ao lado do conteúdo */
+    height: calc(100vh - 5rem); /* Altura total da página */
+    overflow-y: auto; /* Rolagem vertical se necessário */
+    background-color: #f4f4f4; /* Cor de fundo */
+    transition: all 0.3s ease; /* Transição suave para a abertura e fechamento */
+    text-align: left;
+    left: 22px;
+    top: 60px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    z-index: 999;
+    box-shadow: 3px 3px 3px 3px rgba(0, 0, 0, 0.2);
+    transition: transform .2s,left .2s;
+  }
+  
+  .sidebar-menu {
+    padding: 10px;
+     /* Espaçamento interno */
+  }
+  a{text-decoration: none;
+    color: black;
+    width: 95%;
+    margin-top:3px ;
+    border:3px solid black
+  }
+  a:active{
+    background-color: blue;
+    color: white
+  }
+  a:hover{
+    border: 3px solid gray;
+    box-shadow:1px darkgray
+  }
+  a:focus{
+    color:white
+  }
+  .p-button-text:focus{
+    background-color: darkred;
+    color: white
+  }
+  
+  main {
+    margin-left: 324px; /* Para deixar espaço para o sidebar */ 
+    width: auto;
+    display: flex;
+    flex: 1 1 auto;
+    padding: 6rem 2rem 2rem 4rem;
+    transition: margin-left 0.3s ease; /* Transição suave para o conteúdo */
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    margin: auto; /* Para garantir que o conteúdo não fique atrás da navbar */
+  }
+  .p-panel {
+    overflow: hidden; /* Oculta conteúdo que excede a altura do painel */
+    transition: height 0.3s ease; /* Transição suave da altura */
+}
+
+.p-panel-content {
+    transition: opacity 0.3s ease; /* Transição suave da opacidade */
+}
+
+/* Estilos adicionais para o cabeçalho, se necessário */
+.header-link {
+    display: block;
+    padding: 10px; /* Ajuste o padding conforme necessário */
+    color: inherit; /* Mantém a cor do texto */
+    text-decoration: none; /* Remove o sublinhado do link */
+}
+
+.header-link:focus{
+  color:white;
+  background-color: darkred
+}
+
+.p-panel-content {
+  opacity: 1; /* Padrão */
+  transition: opacity 0.3s ease; /* Transição suave da opacidade */
+}
+
+.p-panel[collapsed] .p-panel-content {
+  opacity: 0; /* Quando colapsado */
+}
+
+
+  .header-link {
+    color: inherit; /* Para herdar a cor do texto do painel */
+    text-decoration: none; /* Remove o sublinhado padrão do link */
+}
+
+.header-link:hover {
+    text-decoration: underline; /* Adiciona sublinhado no hover para feedback visual */
+}
+
+  @media (max-width:768px){
+  
+  }
+  
+  /* Responsividade */
+  @media (max-width: 1200px) {
+    #sidebar {
+      height: auto; /* Altura automática */
+      top: 0; /* Fica no topo */
+      left: 0; /* Fica na esquerda */
+      z-index: 1000; /* Para manter na frente */
+      display: none; /* Oculta por padrão */
+    }
+
+    #sidebar.show {
+      display: block; /* Exibe quando ativada */
+      margin-left: 0;
+      height: 100vh;
+      position: absolute;
+      width: 70%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background-color: #f4f4f4;
+      transition: all 0.3s ease;
+    }
+  
+    main {
+      margin-left: 0; /* Remove a margem à esquerda */
+      padding-top: 20px; /* Ajusta o espaço superior em telas menores */
+    }
+  
+    /* Estilo para o botão de menu que irá abrir/fechar o sidebar */
+    .sidebar-toggle {
+      display: block; /* Botão de abrir/fechar */
+      margin-bottom: 20px; /* Espaço embaixo do botão */
+    }
+  }
+  
+  @media (min-width: 769px) {
+    main {
+      margin-left: 250px; /* Para desktops */
+    }
+  }
+  
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  
+  /* Estilo para manter consistência visual com os links fora dos painéis */
+  .list-group-item {
+    display: block; /* Garante que os itens ocupem a linha inteira */
+    padding: 0.75rem 1rem; /* Adiciona padding aos itens */
+  }
+  
+  .full-width-item {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .full-width-item:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Aplique um fundo ao painel e ajuste a largura */
+  .mat-expansion-panel {
+    width: 100%;
+  }
+  
+  .mat-expansion-panel-header {
+    width: 100%;
+    padding: 0;
+  }
+  
+  /* Estilo para itens de grupo de lista */
+  .list-group-item {
+    padding-left: 1rem;
+    width: 100%;
+  }
+  
+  /* Ajustes gerais para a busca */
+  .input-group {
+    margin: 1rem 0;
+  }
+  
+  .mat-form-field {
+    width: 100%;
+  }
+  
+  .input-group-text {
+    background-color: transparent;
+    border: none;
+  }
+  

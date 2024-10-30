@@ -1,0 +1,11 @@
+
+    <form [formGroup]="formGroup!">
+        <p-cascadeSelect 
+            formControlName="selectedCity"
+            [options]="countries"
+            optionLabel="cname"
+            optionGroupLabel="name" 
+            [optionGroupChildren]="['states', 'cities']"
+            [style]="{ minWidth: '14rem' }" 
+            placeholder="Select a City" />
+    </form>

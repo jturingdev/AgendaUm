@@ -1,0 +1,90 @@
+#default_dashboard {
+  padding: 10px;
+}
+
+
+
+:host ::ng-deep .p-dialog .product-image {
+  width: 150px;
+  margin: 0 auto 2rem auto;
+  display: block;
+}
+
+/******************************* */
+
+
+.vertical-splitter {
+  flex-direction: column;
+  height: auto; /* Ajuste a altura para telas menores */
+}
+
+@media screen and (max-width: 768px){
+  .vertical-splitter{
+      height: 5000px;
+  }
+}
+
+.cartao{
+  width:300px;
+  display: inline-block;
+  margin:10px
+}
+
+@media screen and (max-width: 768px){
+  .cartao{
+      width: 300px
+  }
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  
+}
+
+.card {
+  
+  margin: 10px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-icon {
+  font-size: 24px;
+}
+
+.charts-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chart {
+  flex: 1 1 calc(50% - 10px);
+  height: 200px; /* altura dos gráficos */
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin: 10px
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .card {
+      flex: 1 1 100%; /* 1 card em telas menores */
+  }
+  
+  .chart {
+      flex: 1 1 100%; /* 1 gráfico em telas menores */
+      height: 150px; /* ajustar altura se necessário */
+  }
+}
+
+
