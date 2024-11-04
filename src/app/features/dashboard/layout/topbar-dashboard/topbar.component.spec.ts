@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TopbarComponent } from '../topbar/topbar.component';
+import { TopbarComponent } from './topbar.component';
+
 
 describe('HeaderDashboardComponent', () => {
   let component: TopbarComponent;

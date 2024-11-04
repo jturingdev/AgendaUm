@@ -175,7 +175,6 @@ export class AgendamentoComponent implements OnInit{
          
       ];
       
-
       this.specialties = [
         { name: 'Cardiologia',},
         { name: 'Pediatria'},

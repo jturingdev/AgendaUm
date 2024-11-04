@@ -1,19 +1,18 @@
-<div class="maintenance-container">
-    <div class="content">
-      <img src="https://via.placeholder.com/150" alt="Logo da Empresa" class="logo">
-      <h1>Estamos em Manutenção!</h1>
-      <p>Desculpe pelo inconveniente. Estamos trabalhando para trazer uma experiência ainda melhor.</p>
-      
-      <!-- Ícones animados -->
-      <div class="icons">
-        <i class="fas fa-tools fa-spin"></i>
-        <i class="fas fa-cog fa-spin"></i>
-        <i class="fas fa-wrench fa-spin"></i>
-      </div>
+<div class="construction-container">
+  <p-card class="construction-card" [header]="header">
+    <ng-template pTemplate="header">
+      <h2>Estamos em Construção!</h2>
+    </ng-template>
 
-      <!-- Imagem ilustrativa -->
-      <img src="https://via.placeholder.com/400x300" alt="Manutenção" class="illustration">
-      
-      <p>Por favor, volte mais tarde. Agradecemos a sua paciência!</p>
+    <div class="icons">
+      <i class="fas fa-tools fa-3x icon-animated"></i>
+      <i class="fas fa-hourglass-start fa-3x icon-animated"></i>
+      <i class="fas fa-cogs fa-3x icon-animated"></i>
     </div>
-  </div>
+    
+    <p class="construction-message">
+      Esta seção estará disponível em breve. Agradecemos sua paciência!
+    </p>
+    <p-progressSpinner styleClass="spinner" strokeWidth="8" animationDuration="2s"></p-progressSpinner>
+  </p-card>
+</div>

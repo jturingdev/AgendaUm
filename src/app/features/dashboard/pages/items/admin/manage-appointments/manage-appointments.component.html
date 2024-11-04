@@ -1,0 +1,248 @@
+
+  
+  <!--#####################################################3-->
+  
+  <div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-toast></p-toast>
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+                        <button pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" class="p-button-danger" (click)="deleteSelectedAppointments()" [disabled]="!selectedAppointments || !selectedAppointments.length"></button>
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                    <button pButton pRipple label="Export" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
+                </ng-template>
+            </p-toolbar>
+
+            <p-table #dt [value]="appointments" [columns]="cols" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['id','patient','doctor,','date','reason','status']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedAppointments" selectionMode="multiple" [rowHover]="true" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column p-fluid p-formgrid grid md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Gerenciar Agendamentos</h5>
+                        
+                        <div class="field md:col-3">
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text"  (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+                        </div>
+                        <div class="field md:col-3">
+                          <div class="p-toolbar-group-left">
+                            <p-calendar  placeholder="Data" [showIcon]="true"></p-calendar>
+                          </div>
+                          </div>
+
+                          <div class="field md:col-3">
+                          <div class="p-toolbar-group-left">
+                            <p-dropdown (onChange)="onUnitTypeChange()" [options]="unitTypes" optionLabel="label" placeholder="Filtrar por Unidade Médica"></p-dropdown>
+                          </div>
+                          </div>
+
+                           <!-- Estado -->
+                 <div class="field md:col-3">
+                    <label for="state">Estado:</label>
+                    <p-dropdown 
+                    [options]="statesWithCities" 
+                    [required]="true"
+                    formControlName="selectedState" 
+                    optionLabel="name" 
+                    [filter]="true" 
+                    filterBy="name" 
+                    [showClear]="true" 
+                    placeholder="Selecione um Estado">
+                  </p-dropdown>
+                 
+                  </div>
+      
+                  <!-- Cidade -->
+                  <div class="field md:col-3">
+                    <label for="city">Cidade:</label>
+                      <p-dropdown 
+                      [options]="cities" 
+                      formControlName="selectedCity" 
+                      [required]="true"
+                      [filter]="true" 
+                      filterBy="name" 
+                      [showClear]="true" 
+                      placeholder="Selecione uma Cidade"
+                      [disabled]="cities.length === 0">
+                    </p-dropdown>
+                  
+                  </div>
+
+                        <div class="field md:col-3">
+                          <div class="p-toolbar-group-left" *ngIf="unitOptions.length > 0">
+                            <p-dropdown [options]="unitOptions" optionLabel="label" placeholder="Escolha a Unidade"></p-dropdown>
+                           </div>
+                        </div>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 3rem">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                        </th>
+
+                        <th pSortableColumn="appointmentCode">Código <p-sortIcon field="appointmentCode"></p-sortIcon></th>
+                        <th pSortableColumn="patientName">Paciente <p-sortIcon field="patientName"></p-sortIcon></th>
+                        <th pSortableColumn="doctorName">Médico <p-sortIcon field="doctorName"></p-sortIcon></th>
+                        <th pSortableColumn="appointmentDate">Data <p-sortIcon field="appointmentDate"></p-sortIcon></th>
+                        <th pSortableColumn="appointmentTyp">Tipo <p-sortIcon field="reason"></p-sortIcon></th>
+                        
+                        <th pSortableColumn="appointmentStatus">Status <p-sortIcon field="appointmentStatus"></p-sortIcon></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-appointment>
+                    <tr>
+                        <td>
+                            <p-tableCheckbox [value]="appointment"></p-tableCheckbox>
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            <span class="p-column-title">Código</span>
+                            {{appointment.code || appointment.id}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            <span class="p-column-title">Paciente</span>
+                            {{appointment.patientName}}
+                        </td>
+                        <td style="width:14%; min-width:8rem;">
+                            <span class="p-column-title">Médico</span>
+                            {{appointment.doctorName}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            <span class="p-column-title">Data</span>
+                            {{appointment.date | date:'dd/MM/yyyy'}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            <span class="p-column-title">Tipo</span>
+                            {{appointment.reason}}
+                        </td>
+                        
+                        <td style="width:14%; min-width: 10rem;"><span class="p-column-title">Status</span>
+                            <span [class]="'appointment-badge p-chip-success status-' + (appointment.status ? appointment.status.toLowerCase() : '')">{{appointment.status}}</span>
+                        </td>
+                        <td>
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editAppointment(appointment)"></button>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="deleteAppointment(appointment)"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+        <p-dialog [(visible)]="appointmentDialog" [style]="{width: '450px'}" header="Detalhes da Consulta" [modal]="true" class="p-fluid">
+            <ng-template pTemplate="content">
+                
+                <div class="field">
+                    <label for="patientName">Nome do Paciente</label>
+                    <input type="text" pInputText id="patientName" [(ngModel)]="appointment.patientName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !appointment.patientName}"/>
+                    <small class="ng-dirty ng-invalid" *ngIf="submitted && !appointment.patientName">Nome do paciente é obrigatório.</small>
+                </div>
+                <div class="field">
+                    <label for="doctorName">Nome do Médico</label>
+                    <input type="text" pInputText id="doctorName" [(ngModel)]="appointment.doctorName" required/>
+                </div>
+                <div class="field">
+                    <label for="description">Descrição</label>
+                    <textarea id="description" pInputTextarea [(ngModel)]="appointment.descricao" required rows="3" cols="20"></textarea>
+                </div>
+                
+                <div class="field">
+                    <label for="appointmentStatus">Status</label>
+                    <p-dropdown [(ngModel)]="appointment.status" inputId="appointmentStatus" optionValue="label" [options]="statuses" placeholder="Selecione">
+                        <ng-template pTemplate="selectedItem">
+                            <span *ngIf="appointment && appointment.status" [class]="'appointment-badge status-' + appointment.status.toString().toLowerCase()">{{appointment.status}}</span>
+                        </ng-template>
+                        <ng-template let-option pTemplate="item">
+                            <span [class]="'appointment-badge status-' + option.value">{{option.label}}</span>
+                        </ng-template>
+                    </p-dropdown>
+                </div>
+                <div class="field">
+                  <label class="mb-3">Tipo de Agendamento</label>
+                  <div class="formgrid grid">
+                      <div class="field-radiobutton col-6">
+                          <p-radioButton id="tipo1" name="tipo" value="avaliacao" [(ngModel)]="appointment.type" (onChange)="onAppointmentTypeChange()"></p-radioButton>
+                          <label for="tipo1">Avaliação</label>
+                      </div>
+                      <div class="field-radiobutton col-6">
+                          <p-radioButton id="tipo2" name="tipo" value="encaminhamento" [(ngModel)]="appointment.type" (onChange)="onAppointmentTypeChange()"></p-radioButton>
+                          <label for="tipo2">Encaminhamento</label>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Exibir especialidades se o tipo for encaminhamento -->
+              <div *ngIf="showSpecialties" class="field">
+                  <label class="mb-3">Especialidade</label>
+                  <div class="formgrid grid">
+                      <div class="field-radiobutton col-6" *ngFor="let specialty of specialties">
+                          <p-radioButton [id]="specialty.id" name="specialty" [value]="specialty.name" [(ngModel)]="appointment.specialty"></p-radioButton>
+                          <label [for]="specialty.id">{{ specialty.name }}</label>
+                      </div>
+                  </div>
+              </div>
+              
+  
+     
+            </ng-template>
+  
+            <ng-template pTemplate="footer">
+                <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+                <button pButton pRipple label="Salvar" icon="pi pi-check" class="p-button-text" (click)="saveAppointment()"></button>
+            </ng-template>
+        </p-dialog>
+  
+  <!-- Diálogo de confirmação para exclusão de um único usuário -->
+  <p-dialog [(visible)]="deleteAppointmentDialog" header="Confirmação" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span *ngIf="appointment">Tem certeza de que deseja excluir o usuário <b>{{appointment.patient}}</b>? </span>
+        <!-- Alterei para usar appointment.patient ao invés de selectedAppointments.name -->
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não" (click)="deleteAppointmentDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim" (click)="confirmDelete()"></button>
+    </ng-template>
+  </p-dialog>
+  
+  
+  <!-- Diálogo de confirmação para exclusão de múltiplos usuários -->
+  <p-dialog [(visible)]="deleteAppointmentsDialog" header="Confirmação" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Tem certeza de que deseja excluir os usuários selecionados?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Não" (click)="deleteAppointmentsDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Sim" (click)="confirmDeleteSelected()"></button>
+    </ng-template>
+  </p-dialog>
+    </div>
+</div>
+
+
+  <h3>Agendamentos da Clinica</h3>
+  <app-clinical></app-clinical>
+  <h3>Agendamentos do Hospital Publico</h3>
+  <app-hospital-public-geral></app-hospital-public-geral>
+  <h3>Agendamentos do Hospital Geral Particular</h3>
+  <app-hospital-private-geral></app-hospital-private-geral>
+  <h3>Agendamentos do Hospital Particular Especializado</h3>
+  <app-hospital-private-specialized></app-hospital-private-specialized>
+  <h3>Agendamentos da UBS Central</h3>
+  <app-ubs-urbana-centro></app-ubs-urbana-centro>
+  <h3>Agendamentos da UBS Bairro</h3>
+  <app-ubs-urbana-bairro></app-ubs-urbana-bairro>
+  <h3>Agendamentos da UBS Rural</h3>
+  <app-ubs-rural></app-ubs-rural>
+  <h3>Agendamentos da UBS Movel</h3>
+  <app-ubs-movel></app-ubs-movel>

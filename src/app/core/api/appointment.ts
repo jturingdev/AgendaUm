@@ -13,6 +13,7 @@ export interface Appointment {
     specialty ?: string;
     date?: Date;
     patient?: string;
+    reason?: string;
     patientName?: string;
     doctorName?: string;
     appointmentDate?: Date;
@@ -22,6 +23,7 @@ export interface Appointment {
     data?: string;
     hora?: string;
     descricao?: string; // Pode ser usado para observações ou descrição adicional sobre o usuário
+    description?: string;
     email?: string;
     telefone?: string;
     status?: AppointmentStatus; // Representa o status do usuário (por exemplo, "Ativo", "Inativo")

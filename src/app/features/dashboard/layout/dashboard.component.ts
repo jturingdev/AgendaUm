@@ -1,8 +1,8 @@
-import { Component, OnInit, PLATFORM_ID, Inject, HostListener} from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, Inject, HostListener, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule} from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { SidebarModule } from 'primeng/sidebar';
+import { Sidebar, SidebarModule } from 'primeng/sidebar';
 import { ImportsModule } from '../../../imports';
 import { SidebarComponent } from "../components/sidebar/sidebar.component";
 import { TopbarComponent } from './topbar-dashboard/topbar.component';
@@ -29,7 +29,7 @@ interface RouteConfig {
 export class DashboardComponent implements OnInit{
 
     role: string | undefined;
-    sidebarVisible: boolean = true;
+    sidebarDesktopVisible: boolean = true;
     routes: RouteConfig[] = []; // Definindo como RouteConfig[]
     userTypes: any[] = []; // Inicializa como array vazio
     monitorTypes: any[] = []; // Inicializa como array vazio
@@ -38,6 +38,10 @@ export class DashboardComponent implements OnInit{
     private readonly authService: AuthService,private readonly navigationService: NavigationService, private readonly dashboardRoutesService: DashboardRoutesService) {
      
     }
+    toggleSidebar(): void {
+      this.sidebarDesktopVisible = !this.sidebarDesktopVisible;
+    }
+  
   
     @HostListener('window:scroll', [])
     onWindowScroll() {
@@ -52,10 +56,6 @@ export class DashboardComponent implements OnInit{
       return route ? route.link : '';
   }
   
-    
-    toggleSidebar(): void {
-      this.sidebarVisible = !this.sidebarVisible; // Alterna o estado da sidebar
-    }
   
     // Método para navegar para o link do dashboard
   navigate(link: string): void {

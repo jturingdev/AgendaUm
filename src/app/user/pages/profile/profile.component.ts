@@ -1,9 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { ImportsModule } from '../../../imports';
 import { MenuItem } from 'primeng/api';
-import { AppointmentsComponent } from './appointments/appointments.component';
-import { MessagesComponent } from './messages/messages.component';
-import { InformationComponent } from './information/information.component';
 import { TopbarProfileComponent } from "../../components/topbar-profile/topbar-profile.component";
 
 @Component({
@@ -15,7 +12,7 @@ import { TopbarProfileComponent } from "../../components/topbar-profile/topbar-p
 })
 export class ProfileComponent implements OnInit{
   currentComponent: any; // Para armazenar o componente atual a ser exibido
-  sidebarVisible: boolean = true;
+  sidebarVisible2: boolean = true;
     
   ngOnInit(): void {
     
@@ -28,9 +25,8 @@ export class ProfileComponent implements OnInit{
     }
   }
 
-
   toggleSidebar(): void {
-    this.sidebarVisible = !this.sidebarVisible; // Alterna o estado da sidebar
+    this.sidebarVisible2 = !this.sidebarVisible2; // Alterna o estado da sidebar
   }
 
   @HostListener('window:scroll', [])
@@ -42,10 +38,6 @@ export class ProfileComponent implements OnInit{
   }
 
    
-
   tieredItems: MenuItem[] = [];
-
-  
   // Método para exibir o componente correspondente
-
 }

@@ -2,7 +2,7 @@
     <h2>Agendamentos</h2>
     <div *ngFor="let unit of units">
         <h3>{{ unit.name }}</h3>
-        <p-timeline [value]="unit.events" layout="horizontal" align="top" styleClass="customized-timeline">
+        <p-timeline [value]="unit.events" [layout]="isMobile ? 'vertical' : 'horizontal'" align="top" styleClass="customized-timeline">
             <ng-template pTemplate="marker" let-event>
                 <span 
                     class="flex w-2rem h-2rem align-items-center justify-content-center text-white border-circle z-1 shadow-1" 

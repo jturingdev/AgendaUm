@@ -1,0 +1,108 @@
+{
+    "data": [
+        {
+            "id": "1",
+            "patientName": "David James",
+            "doctorName": "Dr. Smith",
+            "date": "2024-10-30",
+            "time": "10:00",
+            "status": "CONFIRMED",
+            "amount": 65,
+            "notes": "Regular check-up",
+            "orders": [
+                {
+                    "id": "1000",
+                    "patientId": "1",
+                    "doctorId": "d001",
+                    "date": "2024-10-30",
+                    "amount": 65,
+                    "quantity": 1,
+                    "status": "CONFIRMED"
+                },
+                {
+                    "id": "1001",
+                    "patientId": "1",
+                    "doctorId": "d001",
+                    "date": "2024-05-14",
+                    "amount": 130,
+                    "quantity": 2,
+                    "status": "CANCELLED"
+                }
+            ]
+        },
+        {
+            "id": "2",
+            "patientName": "Leon Rodrigues",
+            "doctorName": "Dr. Johnson",
+            "date": "2024-11-01",
+            "time": "14:00",
+            "status": "PENDING",
+            "amount": 72,
+            "notes": "Follow-up appointment",
+            "orders": [
+                {
+                    "id": "2000",
+                    "patientId": "2",
+                    "doctorId": "d002",
+                    "date": "2024-11-01",
+                    "amount": 72,
+                    "quantity": 1,
+                    "status": "PENDING"
+                }
+            ]
+        },
+        {
+            "id": "3",
+            "patientName": "Stacey Leja",
+            "doctorName": "Dr. Brown",
+            "date": "2024-11-05",
+            "time": "09:30",
+            "status": "COMPLETED",
+            "amount": 79,
+            "notes": "New patient consultation",
+            "orders": [
+                {
+                    "id": "3000",
+                    "patientId": "3",
+                    "doctorId": "d003",
+                    "date": "2024-11-05",
+                    "amount": 79,
+                    "quantity": 1,
+                    "status": "COMPLETED"
+                }
+            ]
+        },
+        {
+            "id": "4",
+            "patientName": "Claire Morrow",
+            "doctorName": "Dr. White",
+            "date": "2024-11-10",
+            "time": "11:15",
+            "status": "RESCHEDULED",
+            "amount": 29,
+            "notes": "Initial assessment",
+            "orders": []
+        },
+        {
+            "id": "5",
+            "patientName": "Mayumi Misaki",
+            "doctorName": "Dr. Lee",
+            "date": "2024-11-15",
+            "time": "08:00",
+            "status": "CANCELLED",
+            "amount": 15,
+            "notes": "Blood test",
+            "orders": [
+                {
+                    "id": "5000",
+                    "patientId": "5",
+                    "doctorId": "d004",
+                    "date": "2024-11-15",
+                    "amount": 15,
+                    "quantity": 1,
+                    "status": "CANCELLED"
+                }
+            ]
+        }
+    ]
+}

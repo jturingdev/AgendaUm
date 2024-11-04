@@ -1,66 +1,174 @@
-<!-- Navbar -->
-<nav class="navbar shadow-sm fixed-top scrolling-navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid justify-content-between">
-      
-            <!-- Toggle button for mobile view -->
-            <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#sidebar"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+<!-- Menubar e Sidebar combinados usando PrimeNG -->
+<div class="header">
+  <p-menubar #menubar>
+    <!-- Logo e Título -->
+    <ng-template pTemplate="start">
+      <p-button (onClick)="sidebarMobileVisible = true" icon="pi pi-bars" class="sidebar-toggler" type="button"></p-button>
 
-      <!-- Brand -->
+          <!-- Toggle button for mobile view -->
       <a class="navbar-brand me-2 mb-1 d-flex align-items-center" href="#">
-        <img src="https://i.ibb.co/xLzfrpm/medicine.gif" height="40"
-          alt="" loading="lazy" style="margin-top: 2px;"
-        />
+        <img src="https://i.ibb.co/xLzfrpm/medicine.gif" class="logo" height="40" alt="Logo" loading="lazy" style="margin-top: 2px;" />
       </a>
-      
-      <!-- Left elements -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item active">
-            <a routerLink="/" (click)="goToHome()" routerLinkActive="active" class="nav-link btn btn-secondary btn-lg" aria-current="page">Home</a>
-          </li>
-        </ul>
-      </div>
-      <!-- Left elements -->
-
-      <!-- Right elements -->
-      <ul class="navbar-nav flex-row">
-
-        <app-search></app-search>
-  
-        <li class="nav-item dropdown me-3 me-lg-1">
-          <a
-            class="nav-link dropdown-toggle d-sm-flex align-items-sm-center"
-            href="#"
-            id="profileDropdown"
-            role="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            <img
-              src="https://mdbootstrap.com/img/new/avatars/1.webp"
-              class="rounded-circle"
-              height="22"
-              alt=""
-              loading="lazy"
-            />
-            <strong class="d-none d-sm-block ms-1">John</strong>
-            <span class="badge rounded-pill bg-danger">6</span>
-          </a>
-          <ul
-            class="dropdown-menu dropdown-menu-end"
-            aria-labelledby="profileDropdown"
-          >
-            <li><a class="dropdown-item" routerLink="/profile" (click)="goToProfile()"> <i class="fas fa-user-alt pe-2"></i>My Profile</a></li>
-            <li><a class="dropdown-item" routerLink="/settings" (click)="goToSettings()"> <i class="fas fa-cog pe-2"></i>Settings</a></li>
-            <li><a class="dropdown-item" (click)="onLogout()"> <i class="fas fa-door-open pe-2"></i>Logout</a></li>
-          </ul>
-        </li>
-      </ul>
-      <!-- Right elements -->
+    </ng-template>
+    
+    <ng-template pTemplate="end">
+      <div class="nav-container">
+        <div class="nav-item">
+      <a routerLink="/"  class="p-button font-bold nav-link" routerLinkActive="active">
+        Home
+    </a>
+    
+    <a routerLink="/agendamento"  class="p-button font-bold nav-link" routerLinkActive="active">
+        Agendamentos
+    </a>
     </div>
-  </nav>
-  <!-- Navbar -->
+ 
+        <p-button icon="pi pi-user" (onClick)="profileMenu.toggle($event)" badge="4"/>
+
+    <p-overlayPanel #profileMenu>
+      <div class="flex flex-column gap-3 w-15rem">
+
+          <!--colocar aqui dentro o conteudo convertido-->
+          <ul class="dropdown-menu dropdown-menu-end">
+              <li><a routerLink="/profile" class="dropdown-item"><i class="fas fa-user-alt pe-2"></i>Perfil</a></li>
+              <li><a routerLink="/settings" class="dropdown-item"><i class="fas fa-cog pe-2"></i>Configurações</a></li>
+              <li><a (click)="onLogout()" class="dropdown-item" href="#"><i class="fas fa-door-open pe-2"></i>Sair</a></li>
+          </ul>
+
+      </div>
+  </p-overlayPanel>
+
+    </div>
+    </ng-template>
+  </p-menubar>
+</div>
+
+
+  <!-- Sidebar -->
+  <p-sidebar #sidebarRef [(visible)]="sidebarMobileVisible">
+    <ng-template pTemplate="headless">
+        <div class="flex flex-column h-full">
+            <div class="flex align-items-center justify-content-between px-4 pt-3 flex-shrink-0">
+                <span class="inline-flex align-items-center gap-2">
+                    <svg width="33" height="35" viewBox="0 0 33 35" fill="none" xmlns="http://www.w3.org/2000/svg" class="block mx-auto">
+                        <path d="M15.1934 0V0V0L0.0391235 5.38288L2.35052 25.3417L15.1934 32.427V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1934 0Z" fill="var(--primary-color)" />
+                        <mask id="mask0_1_36" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="31" height="33">
+                            <path d="M15.1934 0V0V0L0.0391235 5.38288L2.35052 25.3417L15.1934 32.427V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1934 0Z" fill="var(--primary-color-text)" />
+                        </mask>
+                        <g mask="url(#mask0_1_36)">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1935 0V3.5994V3.58318V20.0075V20.0075V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1935 0Z" fill="var(--primary-color)" />
+                        </g>
+                        <path d="M19.6399 15.3776L18.1861 15.0547L19.3169 16.6695V21.6755L23.1938 18.4458V12.9554L21.4169 13.6013L19.6399 15.3776Z" fill="var(--primary-color-text)" />
+                        <path d="M10.5936 15.3776L12.0474 15.0547L10.9166 16.6695V21.6755L7.03966 18.4458V12.9554L8.81661 13.6013L10.5936 15.3776Z" fill="var(--primary-color-text)" />
+                        <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M11.3853 16.9726L12.6739 15.0309L13.4793 15.5163H16.7008L17.5061 15.0309L18.7947 16.9726V24.254L17.8283 25.7103L16.7008 26.843H13.4793L12.3518 25.7103L11.3853 24.254V16.9726Z"
+                            fill="var(--primary-color-text)"
+                        />
+                        <path d="M19.3168 24.7437L21.4168 22.6444V20.5451L19.3168 22.3214V24.7437Z" fill="var(--primary-color-text)" />
+                        <path d="M10.9166 24.7437L8.81662 22.6444V20.5451L10.9166 22.3214V24.7437Z" fill="var(--primary-color-text)" />
+                        <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M13.0167 5.68861L11.7244 8.7568L13.8244 14.8932H14.7936V5.68861H13.0167ZM15.4397 5.68861V14.8932H16.5706L18.5091 8.7568L17.2167 5.68861H15.4397Z"
+                            fill="var(--primary-color-text)"
+                        />
+                        <path d="M13.8244 14.8932L6.87813 12.3094L5.90888 8.27235L11.8859 8.7568L13.9859 14.8932H13.8244Z" fill="var(--primary-color-text)" />
+                        <path d="M16.5706 14.8932L23.5169 12.3094L24.4861 8.27235L18.3476 8.7568L16.4091 14.8932H16.5706Z" fill="var(--primary-color-text)" />
+                        <path d="M18.8321 8.27235L22.2245 7.94938L19.9629 5.68861H17.7013L18.8321 8.27235Z" fill="var(--primary-color-text)" />
+                        <path d="M11.4013 8.27235L8.00893 7.94938L10.2705 5.68861H12.5321L11.4013 8.27235Z" fill="var(--primary-color-text)" />
+                    </svg>
+                    <span class="font-semibold text-2xl text-primary">Your Logo</span>
+                </span>
+                <span>
+                    <p-button type="button" (onClick)="closeCallback($event)" icon="pi pi-times" rounded="true" outlined="true" styleClass="h-2rem w-2rem"></p-button>
+                </span>
+            </div>
+            <div class="overflow-y-auto">
+                <ul class="list-none p-0 m-0 overflow-hidden">
+                    <li>
+                        <a pRipple routerLink="admin" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-home mr-2"></i>
+                            <span class="font-medium">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/departamentos" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-sitemap mr-2"></i>
+                            <span class="font-medium">Departamentos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/admin_manage_appointments" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-calendar mr-2"></i>
+                            <span class="font-medium">Agendamentos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/users" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-users mr-2"></i>
+                            <span class="font-medium">Usuários</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/unidades-medicas" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-hospital mr-2"></i>
+                            <span class="font-medium">Unidades Médicas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/monitorar-unidades" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-eye mr-2"></i>
+                            <span class="font-medium">Monitorar Unidades</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/finance" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-wallet mr-2"></i>
+                            <span class="font-medium">Financeiro</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/security" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-shield mr-2"></i>
+                            <span class="font-medium">Segurança</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/events" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-calendar-plus mr-2"></i>
+                            <span class="font-medium">Eventos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/relatorios" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-chart-line mr-2"></i>
+                            <span class="font-medium">Relatórios</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/suporte" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-support mr-2"></i>
+                            <span class="font-medium">Suporte</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a pRipple routerLink="/dashboard/settings-dashboard" class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                            <i class="pi pi-fw pi-cog mr-2"></i>
+                            <span class="font-medium">Configurações</span>
+                        </a>
+                    </li>
+                </ul>
+                
+            </div>
+            <div class="mt-auto">
+                <hr class="mb-3 mx-3 border-top-1 border-none surface-border" />
+                <a pRipple class="m-3 flex align-items-center cursor-pointer p-3 gap-2 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+                    <span class="font-bold">Amy Elsner</span>
+                </a>
+            </div>
+        </div>
+    </ng-template>
+</p-sidebar>

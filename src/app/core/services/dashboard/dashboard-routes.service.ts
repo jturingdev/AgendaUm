@@ -58,9 +58,9 @@ export class DashboardRoutesService {
     admin: [
       { label: 'Dashboard', icon: 'pi pi-fw pi-home', link: 'admin', permission: 'access_dashboard' },
       { label: 'Departamentos', icon: 'pi pi-fw pi-sitemap', link: '/dashboard/departamentos', permission: 'departamentos' },
-      { label: 'Agendamentos', icon: 'pi pi-fw pi-calendar', link: '/dashboard/consultas', permission: 'consultas' },
+      { label: 'Agendamentos', icon: 'pi pi-fw pi-calendar', link: '/dashboard/admin_manage_appointments', permission: 'consultas' },
       { label: 'Usuários', icon: 'pi pi-fw pi-users', link: '/dashboard/users', permission: 'manage_users' },
-      { label: 'Unidades Médicas', icon: 'pi pi-fw pi-hospital', link: '/dashboard/unidades-medicas', permission: 'unidades_medicas' },
+      { label: 'Unidades Médicas', icon: 'pi pi-fw pi-hospital', link: '/dashboard/unidades-medicas',  permission: 'unidades_medicas' },
       { label: 'Monitorar Unidades', icon: 'pi pi-fw pi-eye', link: '/dashboard/monitorar-unidades', permission: 'monitorar_unidades' },
       { label: 'Financeiro', icon: 'pi pi-fw pi-wallet', link: '/dashboard/finance', permission: 'finance' },
       { label: 'Segurança', icon: 'pi pi-fw pi-shield', link: '/dashboard/security', permission: 'view_reports' },
@@ -177,9 +177,9 @@ export class DashboardRoutesService {
         : [];
     }
     
-    
 private getMonitorTypes(role: string) {
   const commonMonitorTypes = [
+    { link: '/dashboard/urgency', label: 'Urgências', icon: 'pi pi-fw pi-alert' },
     { link: '/dashboard/historico-pagamentos', label: 'Histórico Pagamentos', icon: 'pi pi-fw pi-clock' },
     { link: '/dashboard/banco-sangue', label: 'Banco Sangue', icon: 'pi pi-fw pi-heart' },
     { link: '/dashboard/doadores', label: 'Doadores', icon: 'pi pi-fw pi-users' },

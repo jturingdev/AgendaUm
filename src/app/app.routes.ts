@@ -69,6 +69,14 @@ import { InformationComponent } from './user/pages/profile/information/informati
 import { MessagesComponent } from './user/pages/profile/messages/messages.component';
 import { AppointmentsComponent } from './user/pages/profile/appointments/appointments.component';
 import { HistoryComponent } from './user/pages/profile/history/history.component';
+import { UrgencyComponent } from './features/dashboard/pages/items/urgency/urgency.component';
+import { ManageAppointmentsComponent } from './features/dashboard/pages/items/admin/manage-appointments/manage-appointments.component';
+import { UbsCentroManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/ubs/centro/manage-appointments/ubs-centro-manage-appointments.component';
+import { UbsBairroManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/ubs/bairro/manage-appointments/ubs-bairro-manage-appointments.component';
+import { HospitalPublicGeralManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/hospital/publico/geral/manage-appointments/hospital-public-geral-manage-appointments.component';
+import { HospitalPublicSpecializedManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/hospital/publico/specialized/manage-appointments/hospital-public-specialized-manage-appointments.component';
+import { HospitalParticularGeralManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/hospital/particular/geral/manage-appointments/hospital-particular-geral-manage-appointments.component';
+import { HospitalParticularSpecializedManageAppointmentsComponent } from './features/dashboard/pages/items/gestor/hospital/particular/specialized/manage-appointments/hospital-particular-specialized-manage-appointments.component';
 
 
 
@@ -134,6 +142,7 @@ export const routes: Routes = [
         { path: 'historico-pagamentos', component: HistoricoPagamentosComponent },
         { path: 'banco-sangue', component: BancoSangueComponent },
         { path: 'doadores', component: DoadoresComponent },
+        { path: 'urgency', component: UrgencyComponent},
         { path: 'medicamentos', component: MedicamentosComponent },
         { path: 'informar-nascimento', component: InformarNascimentoComponent },
         { path: 'informar-obito', component: InformarObitoComponent },
@@ -142,7 +151,14 @@ export const routes: Routes = [
         { path: 'unidades-medicas', component: UnidadesMedicasComponent },
         { path: 'relatorios', component: RelatorioComponent },
         { path: 'suporte', component: SuporteComponent },
-        { path: 'settings-dashboard', component: SettingsDashboardComponent}
+        { path: 'settings-dashboard', component: SettingsDashboardComponent},
+        { path: 'admin_manage_appointments', component: ManageAppointmentsComponent },
+        { path: 'gestor_ubs_centro_manage_appointments', component: UbsCentroManageAppointmentsComponent },
+        { path: 'gestor_ubs_bairro_manage_appointments', component: UbsBairroManageAppointmentsComponent },
+        { path: 'gestor_hospital_public_geral_manage_appointments', component: HospitalPublicGeralManageAppointmentsComponent },
+        { path: 'gestor_hospital_public_especializado_manage_appointments', component: HospitalPublicSpecializedManageAppointmentsComponent},
+        { path: 'gestor_hospital_particular_geral_manage_appointments', component: HospitalParticularGeralManageAppointmentsComponent },
+        { path: 'gestor_hospital_particular_especializado_manage_appointments', component: HospitalParticularSpecializedManageAppointmentsComponent }
         // Outras rotas aqui para cada aba do sidebar
       ],
     },
@@ -155,6 +171,7 @@ export const routes: Routes = [
       data: { expectedRole: 'admin' },
       children: [
         { path: '', redirectTo: '/dashboard/admin', pathMatch: 'full' },
+        
         // Outras rotas filhas aqui
       ],
     },

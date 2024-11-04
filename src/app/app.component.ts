@@ -25,7 +25,7 @@ import { AppConfig } from './core/services/app.layout.service';
 export class AppComponent implements OnInit{
   title = 'AgendaUm';
 
-  showFooter: boolean = false;
+  
 
   ngOnInit(): void {
     this.primengConfig.ripple = true;       //enables core ripple functionality
@@ -44,52 +44,6 @@ export class AppComponent implements OnInit{
 }
 
   constructor(private authService: AuthService, private primengConfig: PrimeNGConfig, private router: Router) {
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // Esconde o rodapé se a URL incluir qualquer uma dessas rotas
-        this.showFooter = !(
-          this.router.url.includes('/dashboard') ||
-          this.router.url.includes('/error') ||
-          this.router.url.includes('/unauthorized') ||
-          this.router.url.includes('/register') ||
-          this.router.url.includes('/login') ||
-          this.router.url.includes('/profile') ||
-          this.router.url.includes('/agendamento') ||
-          this.router.url.includes('/profile/information') ||
-          this.router.url.includes('/profile/appointments') ||
-          this.router.url.includes('/dashboard/agendamento') ||
-          this.router.url.includes('/dashboard/security') ||
-          this.router.url.includes('/dashboard/users')
-        );
-      }
-    });
+
   }
-
-  /*
-  ngOnInit() {
-    const userRole = this.authService.getUserRole();
-    if (userRole) {
-      if (userRole === 'admin') {
-        this.router.navigate(['/admin']);
-      } else if (userRole === 'medico') {
-        this.router.navigate(['/medicos']);
-      } else if (userRole === 'paciente') {
-        this.router.navigate(['/pacientes']);
-      } else if (userRole === 'pacientevip') {
-        this.router.navigate(['/pacientevip']);
-      } else if (userRole === 'recepcionista') {
-        this.router.navigate(['/recepcionista']);
-      } else if (userRole === 'enfermeiro') {
-        this.router.navigate(['/enfermeiro']);
-      } else if (userRole === 'farmaceutico') {
-        this.router.navigate(['/farmaceutico']);
-      } else if (userRole === 'gestor') {
-        this.router.navigate(['/gestor']);
-      } else if (userRole === 'estudante') {
-        this.router.navigate(['/estudante']);
-      }
-      // Adicione outras verificações de papel conforme necessário
-    }
-
-  }*/
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { ImportsModule } from '../../../../imports';
 
 
@@ -22,7 +22,23 @@ interface Unit {
   templateUrl: './detalhes-consultas.component.html',
   styleUrl: './detalhes-consultas.component.scss'
 })
-export class DetalhesConsultasComponent {
+export class DetalhesConsultasComponent implements OnInit{
+
+  isMobile: boolean = false;
+
+  ngOnInit() {
+    this.checkScreenSize();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    this.checkScreenSize();
+  }
+
+  private checkScreenSize() {
+    this.isMobile = window.innerWidth <= 768; // Definindo como mobile se a largura for 768px ou menos
+  }
+
   showDetailsHospital() {
     // Lógica para mostrar detalhes do agendamento no hospital
   }
@@ -38,6 +54,7 @@ export class DetalhesConsultasComponent {
   showDetailsUPA() {
     // Lógica para mostrar detalhes do agendamento na UPA
   }
+  
 
   units: Unit[] = [
     {

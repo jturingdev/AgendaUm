@@ -1,0 +1,53 @@
+{
+	"data": [
+		{
+			"id": "1",
+			"patientId": "p1001",
+			"doctorId": "d1001",
+			"date": "2024-11-05",
+			"time": "09:00",
+			"duration": 30,
+			"status": "CONFIRMED",
+			"reason": "Consulta de rotina",
+			"patientName": "João da Silva",
+			"doctorName": "Dr. Maria Oliveira",
+			"clinic": "Clínica de Saúde Central",
+			"notes": "Paciente traz histórico de hipertensão.",
+			"isUrgent": false,
+			"urgencyLevel": "baixa"
+		},
+		{
+			"id": "2",
+			"patientId": "p1002",
+			"doctorId": "d1002",
+			"date": "2024-11-06",
+			"time": "10:30",
+			"duration": 45,
+			"status": "PENDING",
+			"reason": "Consulta de endocrinologia",
+			"patientName": "Ana Paula",
+			"doctorName": "Dr. Carlos Pereira",
+			"clinic": "Clínica de Especialidades",
+			"notes": "Paciente em tratamento para diabetes.",
+			"isUrgent": true,
+			"urgencyLevel": "medium"
+		},
+		{
+			"id": "3",
+			"patientId": "p1003",
+			"doctorId": "d1001",
+			"date": "2024-11-07",
+			"time": "14:00",
+			"duration": 60,
+			"status": "CANCELLED",
+			"reason": "Consulta de cardiologia",
+			"patientName": "Lucas Almeida",
+			"doctorName": "Dr. Maria Oliveira",
+			"clinic": "Clínica de Saúde Central",
+			"notes": "Consulta remarcada para 14/11/2024.",
+			"isUrgent": true,
+			"urgencyLevel": "alta"
+		}
+		
+	]
+}

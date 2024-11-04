@@ -3,18 +3,21 @@
 <!---->
 
 <div class="layout-wrapper layout-theme-light layout-static p-ripple-disabled">
-
-        <nav id="sidebar"
-             class="col-auto col-md-3 col-lg-2 px-0 bg-light" 
-             [ngClass]="{'d-none': !sidebarVisible, 'd-md-block': sidebarVisible}">
+        <nav id="sidebar" 
+             >
             <div class="sidebar-menu ">
-                <a pButton *ngIf="hasPermission('access_dashboard')" [routerLink]="getDashboardLink()" routerLinkActive="active" label="Dashboard" icon="pi pi-fw pi-home" class="p-button-text "></a>
-
+                
+                
                 <ng-container *ngFor="let route of routes">
                     <a pButton *ngIf="hasPermission(route.permission)" [routerLink]="route.link" routerLinkActive="active" [label]="route.label" [icon]="route.icon" class="p-button-text "></a>
                 </ng-container>
 
-                <p-panel *ngIf="hasPermission('manage_users')" icon="pi pi-fw pi-users" (onBeforeToggle)="togglePanel('users')" [collapsed]="isUsersPanelCollapsed"  header="Usuários" [collapsed]="true" [toggleable]="true">
+                <p-panel *ngIf="hasPermission('manage_users')" [toggleable]="true" [collapsed]="isMonitorPanelCollapsed" icon="pi pi-fw pi-eye" (onBeforeToggle)="togglePanel('monitor')">
+                    <ng-template pTemplate="header">
+                        <a [routerLink]="getLinkFor('manage_users')" (click)="togglePanel('user'); $event.preventDefault()" class="header-link" style="text-decoration: none;border:none;">
+                            Gerenciar Usuarios
+                        </a>
+                    </ng-template>
                     <ng-container *ngFor="let user of userTypes">
                         <a pButton [routerLink]="user.link" routerLinkActive="active" [label]="user.label" [icon]="user.icon" class="p-button-text "></a>
                     </ng-container>
@@ -32,13 +35,6 @@
                         <a pButton [routerLink]="monitor.link" routerLinkActive="active" [label]="monitor.label" [icon]="monitor.icon" class="p-button-text "></a>
                     </ng-container>
                 </p-panel>
-                <!--
-                <a pButton *ngIf="hasPermission('finance')" [routerLink]="routes[0].link" routerLinkActive="active" label="Financeiro" icon="pi pi-fw pi-money-bill" class="p-button-text "></a>
-                <a pButton *ngIf="hasPermission('events')" [routerLink]="routes[0].link" routerLinkActive="active" label="Quadro de Eventos" icon="pi pi-fw pi-calendar" class="p-button-text "></a>
-                <a pButton *ngIf="hasPermission('view_reports')" [routerLink]="routes[0].link" routerLinkActive="active" label="Relatórios" icon="pi pi-fw pi-file" class="p-button-text "></a>
-                <a pButton *ngIf="hasPermission('suport')" [routerLink]="routes[0].link" routerLinkActive="active" label="Suporte" icon="pi pi-fw pi-info" class="p-button-text "></a>
-                <a pButton *ngIf="hasPermission('settings')" [routerLink]="routes[0].link" routerLinkActive="active" label="Configurações" icon="pi pi-fw pi-cog" class="p-button-text "></a>
-            -->
                 
             </div>
         </nav>

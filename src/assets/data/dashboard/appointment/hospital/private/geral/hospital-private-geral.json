@@ -1,0 +1,74 @@
+{
+	"data": [
+		{
+			"id": "1",
+			"patientId": "p1001",
+			"doctorId": "d1001",
+			"date": "2024-11-05",
+			"time": "09:00",
+			"duration": 30,
+			"status": "CONFIRMED",
+			"reason": "Consulta de rotina",
+			"patientName": "João da Silva",
+			"doctorName": "Dr. Maria Oliveira",
+			"clinic": "Clínica de Saúde Central",
+			"notes": "Paciente traz histórico de hipertensão."
+		},
+		{
+			"id": "2",
+			"patientId": "p1002",
+			"doctorId": "d1002",
+			"date": "2024-11-06",
+			"time": "10:30",
+			"duration": 45,
+			"status": "PENDING",
+			"reason": "Consulta de endocrinologia",
+			"patientName": "Ana Paula",
+			"doctorName": "Dr. Carlos Pereira",
+			"clinic": "Clínica de Especialidades",
+			"notes": "Paciente em tratamento para diabetes."
+		},
+		{
+			"id": "3",
+			"patientId": "p1003",
+			"doctorId": "d1001",
+			"date": "2024-11-07",
+			"time": "14:00",
+			"duration": 60,
+			"status": "CANCELLED",
+			"reason": "Consulta de cardiologia",
+			"patientName": "Lucas Almeida",
+			"doctorName": "Dr. Maria Oliveira",
+			"clinic": "Clínica de Saúde Central",
+			"notes": "Consulta remarcada para 14/11/2024."
+		},
+		{
+			"id": "4",
+			"patientId": "p1004",
+			"doctorId": "d1003",
+			"date": "2024-11-08",
+			"time": "11:15",
+			"duration": 30,
+			"status": "CONFIRMED",
+			"reason": "Consulta de pediatria",
+			"patientName": "Juliana Santos",
+			"doctorName": "Dr. Roberto Costa",
+			"clinic": "Pediatria e Maternidade",
+			"notes": "Revisão de vacinação."
+		},
+		{
+			"id": "5",
+			"patientId": "p1005",
+			"doctorId": "d1002",
+			"date": "2024-11-09",
+			"time": "15:00",
+			"duration": 30,
+			"status": "CONFIRMED",
+			"reason": "Consulta de nutrição",
+			"patientName": "Carla Martins",
+			"doctorName": "Dr. Carlos Pereira",
+			"clinic": "Clínica de Especialidades",
+			"notes": "Paciente com dieta especial."
+		}
+	]
+}
