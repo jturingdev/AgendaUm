@@ -6,7 +6,6 @@ import { Urgency } from '../../../../api/dashboard/appointments/ubs/urgency';
   providedIn: 'root'
 })
 export class UrgencyService {
-   private apiUrl = 'http://localhost:3000/save-urgency';
   constructor(private http: HttpClient) { }
   
 
@@ -43,7 +42,4 @@ getUrgencysWithRequestsSmall(){
    .then(res => res.data as Urgency[])
    .then(data => data);
 }
-saveUrgency(urgency: any) {
-   return this.http.post(this.apiUrl, urgency);
- }
 }
