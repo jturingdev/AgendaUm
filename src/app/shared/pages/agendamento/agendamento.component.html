@@ -234,7 +234,7 @@
                       <div *ngIf="form.get('selectedUnit')?.value">
                         
                         <p-selectButton
-                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subUnit"
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value].subUnit"
                           
                           (onChange)="toggleSubSubUnit()"
                           [style]="{'margin-bottom': '20px'}">
@@ -244,7 +244,7 @@
                           <p-selectButton 
                           [multiple]="true" 
                           
-                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subSubUnit?.[form.get('selectedSubUnit')?.value]"
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value].subSubUnit?.[form.get('selectedSubUnit')?.value]"
                           (onChange)="checkHealthPlan()">
                           </p-selectButton>
       

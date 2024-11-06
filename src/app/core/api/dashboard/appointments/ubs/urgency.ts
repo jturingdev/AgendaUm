@@ -21,6 +21,7 @@ export interface Urgency {
     patientName?: string;
     doctorName?: string;
     appointmentDate?: Date;
+    urgencyType?: string;
     doctor?: string;
     especialidade?: string;
     horario?: string;

@@ -59,7 +59,7 @@
                     <div *ngIf="form.get('selectedUnit')?.value">
                       <h3>Selecione uma opção para {{ form.get('selectedUnit')?.value }}</h3>
                       <p-selectButton
-                        [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subUnit"
+                        [options]="subUnitOptions[form.get('selectedUnit')?.value].subUnit"
                         formControlName="selectedSubUnit"
                         (onChange)="toggleSubSubUnit()"
                         [style]="{'margin-bottom': '20px'}">
@@ -70,7 +70,7 @@
                         <p-selectButton 
                           [multiple]="true" 
                           formControlName="selectedsubSubUnit"
-                          [options]="subUnitOptions[form.get('selectedUnit')?.value]?.subSubUnit?.[form.get('selectedSubUnit')?.value]">
+                          [options]="subUnitOptions[form.get('selectedUnit')?.value].subSubUnit?.[form.get('selectedSubUnit')?.value]">
                         </p-selectButton>
                       </div>
                     </div>

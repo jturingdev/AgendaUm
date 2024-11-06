@@ -1,7 +1,7 @@
 
   
   <!--#####################################################3-->
-  
+  <form [formGroup]="form" ngForm="form">
   <div class="grid">
     <div class="col-12">
         <div class="card px-6 py-6">
@@ -19,21 +19,23 @@
                     <button pButton pRipple label="Export" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
                 </ng-template>
             </p-toolbar>
-
+            
+           
             <p-table #dt [value]="appointments" [columns]="cols" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['id','patient','doctor,','date','reason','status']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedAppointments" selectionMode="multiple" [rowHover]="true" dataKey="id">
                 <ng-template pTemplate="caption">
+                    
                     <div class="flex flex-column p-fluid p-formgrid grid md:flex-row md:justify-content-between md:align-items-center">
                         <h5 class="m-0">Gerenciar Agendamentos</h5>
                         
                         <div class="field md:col-3">
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text"  (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" formControlName="search"  (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
                         </span>
                         </div>
                         <div class="field md:col-3">
                           <div class="p-toolbar-group-left">
-                            <p-calendar  placeholder="Data" [showIcon]="true"></p-calendar>
+                            <p-calendar  placeholder="Data" formControlName="selectedDate" [showIcon]="true"></p-calendar>
                           </div>
                           </div>
 
@@ -77,10 +79,11 @@
 
                         <div class="field md:col-3">
                           <div class="p-toolbar-group-left" *ngIf="unitOptions.length > 0">
-                            <p-dropdown [options]="unitOptions" optionLabel="label" placeholder="Escolha a Unidade"></p-dropdown>
+                            <p-dropdown [options]="unitOptions" formControlName="selectedUnit" optionLabel="label" placeholder="Escolha a Unidade"></p-dropdown>
                            </div>
                         </div>
                     </div>
+                  
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
@@ -200,6 +203,7 @@
                 <button pButton pRipple label="Salvar" icon="pi pi-check" class="p-button-text" (click)="saveAppointment()"></button>
             </ng-template>
         </p-dialog>
+
   
   <!-- Diálogo de confirmação para exclusão de um único usuário -->
   <p-dialog [(visible)]="deleteAppointmentDialog" header="Confirmação" [modal]="true" [style]="{width:'450px'}">
@@ -228,21 +232,18 @@
   </p-dialog>
     </div>
 </div>
+</form>
 
-
-  <h3>Agendamentos da Clinica</h3>
-  <app-clinical></app-clinical>
+<h3>Agendamentos da UBS Central</h3>
+<app-ubs-urbana-centro></app-ubs-urbana-centro>
+<h3>Agendamentos da UBS Bairro</h3>
+<app-ubs-urbana-bairro></app-ubs-urbana-bairro>
   <h3>Agendamentos do Hospital Publico</h3>
   <app-hospital-public-geral></app-hospital-public-geral>
   <h3>Agendamentos do Hospital Geral Particular</h3>
   <app-hospital-private-geral></app-hospital-private-geral>
   <h3>Agendamentos do Hospital Particular Especializado</h3>
   <app-hospital-private-specialized></app-hospital-private-specialized>
-  <h3>Agendamentos da UBS Central</h3>
-  <app-ubs-urbana-centro></app-ubs-urbana-centro>
-  <h3>Agendamentos da UBS Bairro</h3>
-  <app-ubs-urbana-bairro></app-ubs-urbana-bairro>
-  <h3>Agendamentos da UBS Rural</h3>
-  <app-ubs-rural></app-ubs-rural>
-  <h3>Agendamentos da UBS Movel</h3>
-  <app-ubs-movel></app-ubs-movel>
+  <h3>Agendamentos da Clinica</h3>
+  <app-clinical></app-clinical>
+

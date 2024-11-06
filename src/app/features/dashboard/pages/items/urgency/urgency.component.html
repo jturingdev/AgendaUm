@@ -1,3 +1,4 @@
+<form ngForm="form" [formGroup]="form">
 <div class="grid">
     <div class="col-12">
         <div class="card px-6 py-6">
@@ -16,7 +17,7 @@
                 </ng-template>
             </p-toolbar>
 
-            <p-table #dt [value]="urgencys" [columns]="cols" [showLoader]="true" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['id','patient','doctor,','date','reason','urgencyLevel','status']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedUrgencys" selectionMode="multiple" [rowHover]="true" dataKey="id">
+            <p-table #dt [value]="urgencys" [columns]="cols" [showLoader]="true" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['id','patient','doctor,','date','urgencyType','urgencyLevel','urgencyStatus']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedUrgencys" selectionMode="multiple" [rowHover]="true" dataKey="id">
                 <ng-template pTemplate="caption">
                     <div class="flex flex-column p-fluid p-formgrid grid md:flex-row md:justify-content-between md:align-items-center">
                         <h5 class="m-0">Gerenciar Agendamentos</h5>
@@ -24,19 +25,19 @@
                         <div class="field md:col-3">
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text"  (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" formControlName="search"  (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
                         </span>
                         </div>
                         <div class="field md:col-3">
                           <div class="p-toolbar-group-left">
-                            <p-calendar  placeholder="Data" [showIcon]="true"></p-calendar>
+                            <p-calendar  placeholder="Data" formControlName="selectedDate" [showIcon]="true"></p-calendar>
                           </div>
                           </div>
 
 
                         <div class="field md:col-3">
                           <div class="p-toolbar-group-left" *ngIf="unitOptions.length > 0">
-                            <p-dropdown [options]="unitOptions" optionLabel="label" placeholder="Escolha a Unidade"></p-dropdown>
+                            <p-dropdown [options]="unitOptions" formControlName="selectedUnit" optionLabel="label" placeholder="Escolha a Unidade"></p-dropdown>
                            </div>
                         </div>
                     </div>
@@ -80,7 +81,7 @@
                         </td>
                         <td style="width:14%; min-width:9rem;">
                             <span class="p-column-title">Tipo</span>
-                            {{urgency.reason}}
+                            {{urgency.urgencyType}}
                         </td>
                         <td style="width:14%; min-width:9rem;">
                             <span class="p-column-title">Urgência</span>
@@ -106,32 +107,32 @@
 
                 <div class="field">
                     <label for="code">Code</label>
-                    <p-inputMask mask="#9999999" id="code" [(ngModel)]="urgency.code" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !urgency.code}"/>
+                    <p-inputMask mask="#9999999" formControlName="code" id="code" [(ngModel)]="urgency.code" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !urgency.code}"/>
                     <small class="ng-dirty ng-invalid" *ngIf="submitted && !urgency.code">Código do paciente é obrigatório.</small>
                 </div>
                 
                 <div class="field">
                     <label for="patientName">Nome do Paciente</label>
-                    <input type="text" pInputText id="patientName" [(ngModel)]="urgency.patientName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !urgency.patientName}"/>
+                    <input type="text" pInputText formControlName="patientName" id="patientName" [(ngModel)]="urgency.patientName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !urgency.patientName}"/>
                     <small class="ng-dirty ng-invalid" *ngIf="submitted && !urgency.patientName">Nome do paciente é obrigatório.</small>
                 </div>
                 <div class="field">
                     <label for="doctorName">Nome do Médico</label>
-                    <input type="text" pInputText id="doctorName" [(ngModel)]="urgency.doctorName" required/>
+                    <input type="text" formControlName="doctorName" pInputText id="doctorName" [(ngModel)]="urgency.doctorName" required/>
                 </div>
                 <div class="field">
                     <label for="doctorName">Data</label>
-                    <p-calendar [(ngModel)]="urgency.date" [showIcon]="true" [showButtonBar]="true"  dateFormat="dd/mm/yy"></p-calendar>
+                    <p-calendar [(ngModel)]="urgency.date" formControlName="addselectedDate" [showIcon]="true" [showButtonBar]="true"  dateFormat="dd/mm/yy"></p-calendar>
 
                 </div>
                 <div class="field">
                     <label for="description">Descrição</label>
-                    <textarea id="description" pInputTextarea [(ngModel)]="urgency.descricao" required rows="3" cols="20"></textarea>
+                    <textarea id="description" formControlName="descricao" pInputTextarea [(ngModel)]="urgency.descricao" required rows="3" cols="20"></textarea>
                 </div>
                 
                 <div class="field">
                     <label for="urgencyStatus">Status</label>
-                    <p-dropdown [(ngModel)]="urgency.status" inputId="urgencyStatus" optionValue="label" [options]="statuses" placeholder="Selecione">
+                    <p-dropdown [(ngModel)]="urgency.status" formControlName="addurgencyStatus" inputId="urgencyStatus" optionValue="label" [options]="statuses" placeholder="Selecione">
                         <ng-template pTemplate="selectedItem">
                             <span *ngIf="urgency && urgency.status" [class]="'urgency-badge status-' + urgency.status.toString().toLowerCase()">{{urgency.status}}</span>
                         </ng-template>
@@ -144,11 +145,11 @@
                   <label class="mb-3">Tipo de Agendamento</label>
                   <div class="formgrid grid">
                       <div class="field-radiobutton col-6">
-                          <p-radioButton id="tipo1" name="tipo" value="avaliacao" [(ngModel)]="urgency.type" (onChange)="onUrgencyTypeChange()"></p-radioButton>
+                          <p-radioButton id="tipo1" name="addTypeavaliacao" formControlName="addTypeavaliacao" value="avaliacao" [(ngModel)]="urgency.type" (onChange)="onUrgencyTypeChange()"></p-radioButton>
                           <label for="tipo1">Avaliação</label>
                       </div>
                       <div class="field-radiobutton col-6">
-                          <p-radioButton id="tipo2" name="tipo" value="encaminhamento" [(ngModel)]="urgency.type" (onChange)="onUrgencyTypeChange()"></p-radioButton>
+                          <p-radioButton id="tipo2" name="addTypeencaminhamento" formControlName="addTypeencaminhamento" value="encaminhamento" [(ngModel)]="urgency.type" (onChange)="onUrgencyTypeChange()"></p-radioButton>
                           <label for="tipo2">Encaminhamento</label>
                       </div>
                   </div>
@@ -158,15 +159,15 @@
                 <label class="mb-3">Nível da Urgência</label>
                 <div class="formgrid grid">
                     <div class="field-radiobutton col-6">
-                        <p-radioButton id="tipo1" name="tipo" value="baixa" [(ngModel)]="urgency.level" (onChange)="onUrgencyLevelChange()"></p-radioButton>
+                        <p-radioButton id="tipo1" name="addLevelbaixa" formControlName="addLevelbaixa" value="baixa" [(ngModel)]="urgency.level" (onChange)="onUrgencyTypeChange()"></p-radioButton>
                         <label for="tipo1">Baixa</label>
                     </div>
                     <div class="field-radiobutton col-6">
-                        <p-radioButton id="tipo2" name="tipo" value="media" [(ngModel)]="urgency.level" (onChange)="onUrgencyLevelChange()"></p-radioButton>
+                        <p-radioButton id="tipo2" name="addLevelmedia" formControlName="addLevelmedia" value="media" [(ngModel)]="urgency.level" (onChange)="onUrgencyTypeChange()"></p-radioButton>
                         <label for="tipo2">Média</label>
                     </div>
                     <div class="field-radiobutton col-6">
-                        <p-radioButton id="tipo2" name="tipo" value="alta" [(ngModel)]="urgency.level" (onChange)="onUrgencyLevelChange()"></p-radioButton>
+                        <p-radioButton id="tipo2" name="addLevelalta" formControlName="addLevelalta" value="alta" [(ngModel)]="urgency.level" (onChange)="onUrgencyTypeChange()"></p-radioButton>
                         <label for="tipo2">Alta</label>
                     </div>
                 </div>
@@ -177,7 +178,7 @@
                   <label class="mb-3">Especialidade</label>
                   <div class="formgrid grid">
                       <div class="field-radiobutton col-6" *ngFor="let specialty of specialties">
-                          <p-radioButton [id]="specialty.id" name="specialty" [value]="specialty.name" [(ngModel)]="urgency.specialty"></p-radioButton>
+                          <p-radioButton [id]="specialty.id" formControlName="addSpecialty" name="addSpecialty" [value]="specialty.name" [(ngModel)]="urgency.specialty"></p-radioButton>
                           <label [for]="specialty.id">{{ specialty.name }}</label>
                       </div>
                   </div>
@@ -220,3 +221,4 @@
   </p-dialog>
     </div>
 </div>
+</form>

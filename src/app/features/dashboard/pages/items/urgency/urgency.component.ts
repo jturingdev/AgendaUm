@@ -5,10 +5,11 @@ import { Product } from '../../../../../core/api/product';
 import { ProductService } from '../../../../../core/services/product.service';
 import { MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
-import { FormBuilder, FormGroup, FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { FormDataService } from '../../../../../core/data/form-data.service';
 import { UrgencyService } from '../../../../../core/services/dashboard/appointments/ubs/urgency.service';
 import { Urgency } from '../../../../../core/api/dashboard/appointments/ubs/urgency';
+import { IndexeddbService } from '../../../../../core/services/indexeddb.service';
 
 
 @Component({
@@ -61,16 +62,17 @@ export class UrgencyComponent implements OnInit{
   filteredAgendamentos: any[] = []; // Armazena os agendamentos filtrados
   searchId: string = '0'; // ID para buscar no JSON
     form!: FormGroup;
+    
   
   constructor(private urgencyService: UrgencyService, 
-    private messageService: MessageService, private fb: FormBuilder, 
+    private messageService: MessageService, private fb: FormBuilder, private db: IndexeddbService,
     private formdata: FormDataService) {
   
         const estados = this.formdata.getStatesWithCities();
       this.statesWithCities = this.formdata.statesWithCities;
      }
   
-  ngOnInit() {
+  async ngOnInit() {
       this.urgencyService.getUrgencys().then(data => this.urgencys = data);
   
   
@@ -104,22 +106,16 @@ export class UrgencyComponent implements OnInit{
             { id: 'level3', name: 'Alta' }
             // Adicione mais especialidades conforme necessário
           ];
+          this.initForm();
 
-          const storedUrgencys = localStorage.getItem('urgencys');
-          if (storedUrgencys) {
-              this.urgencys = JSON.parse(storedUrgencys);
-          } else {
-              this.urgencys = []; // Inicializa como um array vazio se não houver dados
-          }
+          try {
+            const storedUrgencys = await this.db.getUrgencysFromDB();
+            this.urgencys = storedUrgencys.length ? storedUrgencys : []; // Inicializa como array vazio, se não houver dados
+        } catch (error) {
+            console.error('Erro ao carregar urgencys do IndexedDB:', error);
+            this.urgencys = [];
+        }
   }
-
-  
-      updateCities(selectedState: any): void {
-        this.form.get('selectedCity')?.setValue(null);
-      
-        const state = this.statesWithCities.find(s => s.code === selectedState.code);
-        this.cities = state ? state.cities : [];
-      }
   
   openNew() {
       this.urgency = {};
@@ -135,13 +131,13 @@ export class UrgencyComponent implements OnInit{
       this.urgency = { ...urgency };
       this.urgencyDialog = true;
   }
+
   onUrgencyTypeChange() {
     this.showSpecialties = this.urgency.type === 'encaminhamento';
-  }
+    this.showLevel = this.urgency.level === 'baixa' || this.urgency.level === 'media' || this.urgency.level === 'alta';
+}
 
-  onUrgencyLevelChange() {
-    this.showLevel = this.urgency.type === 'encaminhamento';
-  }
+
   
   deleteUrgency(urgency: Urgency) {
       this.deleteUrgencyDialog = true;
@@ -178,58 +174,67 @@ export class UrgencyComponent implements OnInit{
         doctorName: newUrgency.doctorName,
         notes: newUrgency.notes,
         urgencyLevel: newUrgency.urgencyLevel,  // Nível de urgência
+        urgencyType: newUrgency.urgencyType,  // Tipo de urgência
         type: newUrgency.type,  // Tipo de agendamento (ex.: consulta, emergência, retorno)
         isUrgent: newUrgency.isUrgent  // Indica se é urgente ou não
     };
     return urgency;  // Retornar a urgência criada
 }
   
-  saveUrgency() {
-    const urgencyToSave = this.addUrgency(this.urgency); // Cria a urgência
-      this.submitted = true;
-  
-      if (this.urgency.patientName?.trim()) {
-          if (this.urgency.id) {
-              // @ts-ignore
-              this.urgency.status = this.urgency.status.value ? this.urgency.status.value : this.urgency.status;
-              this.urgency.urgencyLevel = this.urgency.urgencyLevel || 'low';
-              this.urgencys[this.findIndexById(this.urgency.id)] = this.urgency;
+async saveUrgency() {
+  const urgencyToSave = this.addUrgency(this.urgency); // Cria a urgência
+  this.submitted = true;
 
-              // Encontra o índice da urgência existente e atualiza
-            const index = this.findIndexById(this.urgency.id);
-            this.urgencys[index] = urgencyToSave; // Atualiza a urgência existente
+  if (this.urgency.patientName?.trim()) {
+    if (this.urgency.id) {
+      
+      // Atualizar uma urgência existente
+      const index = this.findIndexById(this.urgency.id);
+      if (index !== -1) {
 
-              localStorage.setItem('urgencys', JSON.stringify(this.urgencys));
-              this.messageService.add({ severity: 'success', summary: 'Successo', detail: 'Consulta Atualizada', life: 3000 });
-          } else {
-              this.urgency.id = this.createId();
-              this.urgency.code = this.createId();
-              // @ts-ignore
-              this.urgency.status = this.urgency.status ? this.urgency.status.value : 'AGENDADA';
-              // Adiciona a nova urgência ao array
-            this.urgencys.push(urgencyToSave);
-            
-            // Salva as urgências no localStorage
-            localStorage.setItem('urgencys', JSON.stringify(this.urgencys));
-              // Salvar no localStorage
-            
-              this.urgencyService.saveUrgency(this.urgency).subscribe({
-                next: () => {
-                    this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Consulta Marcada', life: 3000 });
-                },
-                error: () => {
-                    this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao salvar a consulta', life: 3000 });
-                }
-            });
-          }
-  
-          this.urgencys = [...this.urgencys];
-          this.urgencyDialog = false;
-          this.urgency = {};
-              // Adiciona o agendamento no array de dados ou salva no JSON
 
+        this.urgency.urgencyLevel = this.urgency.urgencyLevel || 'low';
+        this.urgencys[index] = urgencyToSave; // Atualiza no array local
+        
+        // Atualizar no IndexedDB
+        try {
+          await this.db.saveUrgencysToDB(this.urgencys);
+          this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Consulta Atualizada', life: 3000 });
+        } catch (error) {
+          console.error('Erro ao atualizar consulta no IndexedDB:', error);
+          this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao atualizar a consulta', life: 3000 });
+        }
       }
+    } else {
+      // Adicionar nova urgência
+      this.urgency.id = this.createId();
+      this.urgency.code = this.createId();
+      urgencyToSave.urgencyLevel = this.form.get('urgencyLevel')?.value;
+      urgencyToSave.urgencyType = this.form.get('urgencyType')?.value;
+
+      //this.urgency.status = this.urgency.status ? this.urgency.status.value: 'AGENDADA';
+    
+      
+      urgencyToSave.id = this.urgency.id;
+
+      this.urgencys.push(urgencyToSave); // Adiciona ao array local
+
+      // Salvar a nova urgência no IndexedDB
+      try {
+        await this.db.saveUrgencysToDB(this.urgencys);
+        this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Consulta Marcada', life: 3000 });
+      } catch (error) {
+        console.error('Erro ao salvar nova consulta no IndexedDB:', error);
+        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao salvar a consulta', life: 3000 });
+      }
+    }
+
+    this.urgencys = [...this.urgencys]; // Atualiza a tabela de urgências
+    this.urgencyDialog = false;
+    this.urgency = {};
   }
+}
+
   
   findIndexById(id: string): number {
       let index = -1;
@@ -267,7 +272,25 @@ export class UrgencyComponent implements OnInit{
   
   private initForm() {
     this.form = this.fb.group({
-    
+    search : [''],  
+    selectedDate: [null, Validators.required],
+    selectedUnit : [null, Validators.required],
+    code : [null, Validators.required],
+    patientName : [null, Validators.required],
+    doctorName : [null, Validators.required],
+    addselectedDate : [null, Validators.required],
+    descricao : [null, Validators.required],
+    addurgencyStatus : [null, Validators.required],
+    addTypeavaliacao : [null, Validators.required],
+    addTypeencaminhamento : [null, Validators.required],
+    addLevelbaixa : [null, Validators.required],
+    addLevelmedia  : [null, Validators.required],
+    addLevelalta  : [null, Validators.required],
+    addSpecialty : [null, Validators.required],
+    urgencyLevel: ['', Validators.required],
+    urgencyType: ['', Validators.required],
+
     })
   }
 }
+

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ImportsModule } from '../../../../../../imports';
-import { FormBuilder, FormGroup, FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { UbsUrbanaCentroComponent } from '../../../../data/appointments/ubs/urbana/centro/ubs-urbana-centro/ubs-urbana-centro.component';
 import { ClinicalComponent } from '../../../../data/appointments/clinical/clinical.component';
 import { HospitalPublicGeralComponent } from '../../../../data/appointments/hospital/public/geral/hospital-public-geral/hospital-public-geral.component';
@@ -123,6 +123,7 @@ ngOnInit() {
           { id: 'specialty3', name: 'Oftalmologia' }
           // Adicione mais especialidades conforme necessário
         ];
+        this.initForm();
 }
 
 unitTypes: { label: string, value: UnitType }[] = [
@@ -260,6 +261,15 @@ onGlobalFilter(table: Table, event: Event) {
 
 private initForm() {
   this.form = this.fb.group({
+    selectedState: [null, Validators.required],
+    selectedCity: [null, Validators.required],
+    selectedSpecialty: [null, Validators.required],
+    selectedLevel: [null, Validators.required],
+    selectedUnit: [null, Validators.required],
+    selectedDate: [null, Validators.required],
+    selectedType: [null, Validators.required],
+    selectedStatus: [null, Validators.required],
+    search : [''],
   
   })
 }

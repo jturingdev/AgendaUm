@@ -36,7 +36,9 @@
             ],
             "allowedCommonJsDependencies": [
               "quill",
-              "quill-delta"
+              "quill-delta",
+              "geotiff",
+              "xml-utils"
             ],
 
             "styles": [
